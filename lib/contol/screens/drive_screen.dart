@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
+import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 
@@ -97,6 +98,16 @@ class DriveScreen extends StatelessWidget {
               feather: 0.06,
               children: [
                 art('Drive/001_L_BG_Rings.png', 0, 0, 393, 852),
+                const Positioned.fill(
+                  child: RippleRings(
+                    center: Offset(197.6, 427.9),
+                    minRadius: 70,
+                    maxRadius: 270,
+                    color: AppColors.redBright,
+                    maxOpacity: 0.28,
+                    duration: Duration(seconds: 7),
+                  ),
+                ),
               ]),
           CanvasZone(
               portrait: Rect.fromLTWH(0, 55, 393, 170),
