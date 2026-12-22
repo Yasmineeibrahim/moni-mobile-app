@@ -15,7 +15,6 @@ class AppColors {
   static const redDark = Color(0xFFB30D17); // STOP pill end
   static const alertRed = Color(0xFFF0282F); // "Not Responding" red
   static const redTint = Color(0xFFFFF1F2); // active digit in the ID box
-  static const successRed = Color(0xFFD90000);
   static const connectRed = Color(0xFFE3141B);
   static const idBubble = Color(0xFFFFEDEC);
   static const idBubbleBorder = Color(0xFFFD4B50);
@@ -32,7 +31,6 @@ class AppColors {
   static const placeholder = Color(0xFF9A9AA0); // empty digit underline
   static const lightText = Color(0xFFE9E9EC); // body text on dark screens
   static const darkText = Color(0xFF2C2C2E);
-  static const successText = Color(0xFF1E1E1E);
 
   // -------------------------------------------------------------------------
   // Surfaces and lines
@@ -65,12 +63,6 @@ class AppColors {
 
   /// STOP pills, progress bar.
   static const stopGradient = LinearGradient(colors: [redGlow, redDark]);
-
-  static const successGlow = RadialGradient(
-    center: Alignment(-1, -0.8),
-    radius: 0.9,
-    colors: [Color(0x33E3141B), Color(0x00E3141B)],
-  );
 
   /// Plain light screen background used by most robot screens.
   static const lightScreen = LinearGradient(

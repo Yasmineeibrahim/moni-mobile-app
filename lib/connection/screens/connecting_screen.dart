@@ -13,7 +13,11 @@ import 'package:moni_app/custom widgets/canvas_zone.dart';
 // Screen 9: Connecting to MONI...   (Figma: "iPhone 14 & 15 Pro - 9")
 // ---------------------------------------------------------------------------
 class ConnectingScreen extends StatefulWidget {
-  const ConnectingScreen({super.key});
+  const ConnectingScreen({super.key, this.joiningWifi = false});
+
+  /// true after "Join" on Wi-Fi Setup: show the same loading screen while
+  /// MONI joins the network, then go back to the Connect Your Robot screen.
+  final bool joiningWifi;
 
   @override
   State<ConnectingScreen> createState() => _ConnectingScreenState();
@@ -29,7 +33,15 @@ class _ConnectingScreenState extends State<ConnectingScreen>
     _c = AnimationController(
         vsync: this, duration: ConnectionCubit.connectDuration)
       ..forward();
-    context.read<ConnectionCubit>().connect();
+    if (widget.joiningWifi) {
+      _c.addStatusListener((status) {
+        if (status == AnimationStatus.completed && mounted) {
+          Navigator.of(context).pop();
+        }
+      });
+    } else {
+      context.read<ConnectionCubit>().connect();
+    }
   }
 
   @override
@@ -41,7 +53,7 @@ class _ConnectingScreenState extends State<ConnectingScreen>
   @override
   Widget build(BuildContext context) {
     return BlocListener<ConnectionCubit, RobotConnectionState>(
-      listenWhen: (a, b) => a.status != b.status,
+      listenWhen: (a, b) => !widget.joiningWifi && a.status != b.status,
       listener: (context, state) {
         if (state.status == RobotConnectionStatus.connected) {
           Navigator.of(context)
@@ -91,9 +103,16 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                       children: [
                         Text.rich(
                           richLines(
-                            const [
-                              [Seg('Connecting to')],
-                              [Seg('MONI…', red: true)],
+                            [
+                              [
+                                Seg(widget.joiningWifi
+                                    ? 'Joining'
+                                    : 'Connecting to')
+                              ],
+                              [
+                                Seg(widget.joiningWifi ? 'Wi-Fi…' : 'MONI…',
+                                    red: true)
+                              ],
                             ],
                             inter(40, FontWeight.w700, AppColors.ink,
                                 line: 42, ls: -0.02),
@@ -103,7 +122,9 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                         ),
                         const SizedBox(height: 12),
                         Text(
-                          'Scanning surroundings…',
+                          widget.joiningWifi
+                              ? 'Connecting MONI to your network…'
+                              : 'Scanning surroundings…',
                           textAlign: TextAlign.center,
                           style: inter(19, FontWeight.w400, AppColors.muted,
                               line: 24, ls: -0.005),

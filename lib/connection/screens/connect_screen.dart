@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
 import 'package:moni_app/connection/screens/connecting_screen.dart';
+import 'package:moni_app/connection/screens/wifi_setup_screen.dart';
 import 'package:moni_app/core/animation/dot_wave.dart';
 import 'package:moni_app/core/animation/robot_id_tag.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
@@ -43,6 +44,11 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
     if (!context.read<ConnectionCubit>().state.isIdComplete) return;
     _focus.unfocus();
     Navigator.of(context).push(fadeRoute(const ConnectingScreen()));
+  }
+
+  void _setUpWifi() {
+    _focus.unfocus();
+    Navigator.of(context).push(fadeRoute(const WifiSetupScreen()));
   }
 
   // The 5-digit box (Figma: x 50, y 631, 292 x 54).
@@ -226,8 +232,8 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                         child: _idBox(state.robotId)),
                   ]),
               CanvasZone(
-                  portrait: Rect.fromLTWH(25, 750, 346, 74),
-                  landscape: Rect.fromLTWH(451, 296, 346, 74),
+                  portrait: Rect.fromLTWH(25, 750, 346, 100),
+                  landscape: Rect.fromLTWH(451, 282, 346, 100),
                   children: [
                     Positioned(
                       left: 29,
@@ -237,6 +243,31 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                         // Greyed out until all 5 digits are typed (as in the Figma
                         // "Disabled" button state).
                         onTap: state.isIdComplete ? _connect : null,
+                      ),
+                    ),
+                    // "Set up Wi-Fi" link under the button.
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 818,
+                      child: Center(
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: _setUpWifi,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 6),
+                            child: Text(
+                              'Set up Wi-Fi',
+                              style: inter(
+                                      16, FontWeight.w600, AppColors.redBright)
+                                  .copyWith(
+                                decoration: TextDecoration.underline,
+                                decorationColor: AppColors.redBright,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ]),

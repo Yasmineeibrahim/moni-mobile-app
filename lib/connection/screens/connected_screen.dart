@@ -1,161 +1,85 @@
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
-import 'package:moni_app/connection/screens/wifi_setup_screen.dart';
-import 'package:moni_app/core/animation/animated_check.dart';
-import 'package:moni_app/core/animation/dot_wave.dart';
-import 'package:moni_app/core/animation/signal_rings.dart';
+import 'package:moni_app/core/animation/lidar_glare.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 
+// ---------------------------------------------------------------------------
+// Screen 10: Connected Successfully!   (Figma: "iPhone 14 & 15 Pro - 10")
+// ---------------------------------------------------------------------------
 class ConnectedScreen extends StatelessWidget {
   const ConnectedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return PhoneCanvas(
-      background: AppColors.white,
-      gradient: AppColors.successGlow,
-      designSize: const Size(834, 1194),
-      backdrop: const Align(
-        alignment: Alignment.bottomCenter,
-        child: FractionallySizedBox(
-          widthFactor: 1,
-          heightFactor: 0.565,
-          child: DotWave(
-            centerX: 487 / 834,
-            turns: 1.8,
-            intensity: 1.6,
-            rows: 26,
-            cols: 32,
-          ),
-        ),
-      ),
-      landscapeBackdrop: const Align(
-        alignment: Alignment.bottomLeft,
-        child: FractionallySizedBox(
-          widthFactor: 0.6,
-          heightFactor: 0.6,
-          child: DotWave(
-            centerX: 0.45,
-            turns: 1.8,
-            intensity: 1.6,
-            rows: 26,
-            cols: 32,
-          ),
-        ),
+      gradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Colors.white, Color(0xFFFBFBFB), Color(0xFFF4F4F6)],
+        stops: [0, 0.55, 1],
       ),
       child: Stack(
         fit: StackFit.expand,
         children: [
+          // The breathing glow, the LiDAR dome and its glaring rims.
+          const CanvasZone(
+            portrait: Rect.fromLTWH(0, 215, 393, 330),
+            landscape: Rect.fromLTWH(0, 0, 426, 393),
+            clip: true,
+            feather: 0.06,
+            children: [Positioned.fill(child: LidarGlare())],
+          ),
           CanvasZone(
-              portrait: Rect.fromLTWH(0, 60, 900, 1040),
-              landscape: Rect.fromLTWH(0, 0, 597, 834),
-              clip: true,
-              feather: 0.05,
-              children: [
-                Positioned(
-                  left: 97,
-                  top: 259,
-                  width: 780,
-                  child: ShaderMask(
-                    blendMode: BlendMode.dstIn,
-                    shaderCallback: (bounds) => const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [Colors.white, Colors.white, Colors.transparent],
-                      stops: [0, 0.6, 0.8],
-                    ).createShader(bounds),
-                    child: Image.asset(
-                      'assets/images/Connected/003_p_Robot.png',
-                      width: 780,
-                      fit: BoxFit.fitWidth,
-                      filterQuality: FilterQuality.high,
-                    ),
-                  ),
-                ),
-                const Positioned(
-                  left: 0,
-                  top: 0,
-                  width: 834,
-                  height: 560,
-                  child: SignalRings(),
-                ),
-              ]),
-          CanvasZone(
-              portrait: Rect.fromLTWH(150, 860, 534, 150),
-              landscape: Rect.fromLTWH(627, 230, 534, 150),
-              children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 872,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Padding(
-                            padding: EdgeInsets.only(right: 16, top: 6),
-                            child: AnimatedCheck(size: 56),
-                          ),
-                          Text(
-                            'Successful',
-                            style: inter(
-                                65, FontWeight.w600, AppColors.successRed,
-                                line: 65, ls: -2 / 65),
-                          ),
+            portrait: const Rect.fromLTWH(0, 100, 393, 185),
+            landscape: const Rect.fromLTWH(430, 50, 393, 185),
+            children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 108,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text.rich(
+                      richLines(
+                        const [
+                          [Seg('Connected')],
+                          [Seg('Successfully!', red: true)],
                         ],
+                        inter(44, FontWeight.w700, AppColors.ink,
+                            line: 48, ls: -0.025),
                       ),
-                      Text(
-                        'CONNECTION',
-                        style: inter(65, FontWeight.w700, Colors.black,
-                            line: 65, ls: -2 / 65),
-                      ),
-                    ],
-                  ),
-                ),
-              ]),
-          CanvasZone(
-              portrait: Rect.fromLTWH(110, 1010, 614, 75),
-              landscape: Rect.fromLTWH(597, 395, 597, 75),
-              children: [
-                Positioned(
-                  left: 110,
-                  right: 110,
-                  top: 1018,
-                  child: Text(
-                    'The robot is connected successfully and ready to operate!',
-                    textAlign: TextAlign.center,
-                    style: inter(24, FontWeight.w300, AppColors.successText,
-                        line: 28.8),
-                  ),
-                ),
-              ]),
-          CanvasZone(
-              portrait: Rect.fromLTWH(218, 1100, 398, 80),
-              landscape: Rect.fromLTWH(697, 500, 398, 80),
-              children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  bottom: 20,
-                  child: Center(
-                    child: SizedBox(
-                      width: 378,
-                      child: FittedBox(
-                        child: PrimaryButton(
-                          label: 'Lets Get Started!',
-                          onTap: () => Navigator.of(context).pushReplacement(
-                              fadeRoute(const WifiSetupScreen())),
-                        ),
-                      ),
+                      textAlign: TextAlign.center,
+                      softWrap: false,
                     ),
-                  ),
+                    const SizedBox(height: 18),
+                    Text(
+                      'MONI is online\nand ready.',
+                      textAlign: TextAlign.center,
+                      style: inter(22, FontWeight.w400, AppColors.darkText,
+                          line: 28, ls: -0.01),
+                    ),
+                  ],
                 ),
-              ]),
+              ),
+            ],
+          ),
+          CanvasZone(
+            portrait: const Rect.fromLTWH(25, 750, 346, 74),
+            landscape: const Rect.fromLTWH(451, 270, 346, 74),
+            children: [
+              Positioned(
+                left: 29,
+                top: 756,
+                child: PrimaryButton(
+                  label: 'Continue',
+                  onTap: () => goHome(context),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );

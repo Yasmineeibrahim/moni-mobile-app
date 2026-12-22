@@ -5,7 +5,7 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
-import 'package:moni_app/home/screens/home_screen.dart';
+import 'package:moni_app/connection/screens/connecting_screen.dart';
 
 // ---------------------------------------------------------------------------
 // Screen 12: Wi-Fi Setup   (Figma: "iPhone 14 & 15 Pro - 12")
@@ -29,7 +29,8 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
   void _join() {
     FocusScope.of(context).unfocus();
     context.read<ConnectionCubit>().joinWifi(_password.text);
-    replaceAll(context, const HomeScreen());
+    Navigator.of(context)
+        .pushReplacement(fadeRoute(const ConnectingScreen(joiningWifi: true)));
   }
 
   Widget _networkRow(int i, int selectedIndex) {
