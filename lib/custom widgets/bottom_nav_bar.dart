@@ -165,7 +165,8 @@ Widget bottomNavBar(BuildContext context, int active) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
-        if (!on) goTab(context, i);
+        final onTabRoot = ModalRoute.of(context)?.isFirst ?? true;
+        if (!on || !onTabRoot) goTab(context, i);
       },
       child: SizedBox(
         width: 34,
