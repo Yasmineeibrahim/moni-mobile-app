@@ -3,6 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
+import 'package:moni_app/core/animation/ripple_rings.dart';
+import 'package:moni_app/core/animation/wifi_spin_3d.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/connection/screens/connecting_screen.dart';
@@ -94,8 +96,30 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
               feather: 0.05,
               children: [
                 art('Wi-Fi Setup/001_L_BG_Wi-Fi_glow.png', 0, 0, 393, 852),
-                art('Wi-Fi Setup/002_L_OB_Wi-Fi_symbol.png', 167, 188, 226,
-                    235.3),
+                const Positioned.fill(
+                  child: RippleRings(
+                    center: Offset(291.7, 378),
+                    minRadius: 30,
+                    maxRadius: 150,
+                    squash: 0.25,
+                    dashed: false,
+                    count: 4,
+                    color: AppColors.redBright,
+                    maxOpacity: 0.75,
+                    strokeWidth: 1.3,
+                    duration: Duration(seconds: 4),
+                  ),
+                ),
+                const Positioned(
+                  left: 167,
+                  top: 188,
+                  width: 226,
+                  height: 235.3,
+                  child: WifiSpin3D(
+                    asset: 'assets/images/Wi-Fi Setup/016_L_OB_Wi-Fi_icon.png',
+                    axis: 0.545,
+                  ),
+                ),
                 robotStatus(
                     left: 29,
                     top: 66,

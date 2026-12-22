@@ -15,6 +15,9 @@ class RippleRings extends StatefulWidget {
     this.count = 4,
     this.maxOpacity = 0.5,
     this.duration = const Duration(seconds: 6),
+    this.squash = 1.0,
+    this.dashed = true,
+    this.strokeWidth = 1.2,
   });
 
   final Offset center;
@@ -28,6 +31,14 @@ class RippleRings extends StatefulWidget {
 
   /// Time for one ring to travel from [minRadius] to [maxRadius].
   final Duration duration;
+
+  /// Height / width of each ring; below 1 gives flat floor ellipses.
+  final double squash;
+
+  /// Whether rings turn dashed near the outer edge.
+  final bool dashed;
+
+  final double strokeWidth;
 
   @override
   State<RippleRings> createState() => _RippleRingsState();
@@ -68,6 +79,9 @@ class _RippleRingsState extends State<RippleRings>
           color: widget.color,
           count: widget.count,
           maxOpacity: widget.maxOpacity,
+          squash: widget.squash,
+          dashed: widget.dashed,
+          strokeWidth: widget.strokeWidth,
         ),
       ),
     );
