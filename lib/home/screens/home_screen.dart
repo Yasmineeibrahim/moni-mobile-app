@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/core/animation/survey_wireframe.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/home/cubits/home_cubit.dart';
@@ -46,12 +47,37 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  /// The New Survey card is one exported image (card, text, wireframe and
-  /// glow). Figma card: x 29, y 218, 338 x 216; the export adds the glow
-  /// around it. A tap area sits on top of the card itself.
+  /// The New Survey card image holds the card, text and glow. The wireframe
+  /// is drawn on top in a loop, then the arrow button. Figma card: x 29,
+  /// y 218, 338 x 216. A tap area sits on top of the card itself.
   List<Widget> _newSurveyCard(BuildContext context) {
     return [
       art('Home/008_L_OB_New_Survey.png', 0, 199.7, 393, 280),
+      const Positioned(
+        left: 29,
+        top: 218,
+        width: 338,
+        height: 216,
+        child: SurveyWireframe(),
+      ),
+      Positioned(
+        left: 296.7,
+        top: 364,
+        width: 52,
+        height: 52,
+        child: Container(
+          decoration: const BoxDecoration(
+            color: AppColors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                  color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 4)),
+            ],
+          ),
+          child: const Icon(Icons.arrow_forward_rounded,
+              size: 26, color: Color(0xFF111111)),
+        ),
+      ),
       Positioned(
         left: 29,
         top: 218,
