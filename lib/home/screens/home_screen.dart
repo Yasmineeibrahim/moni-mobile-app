@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/home/cubits/home_cubit.dart';
 
 // ---------------------------------------------------------------------------
@@ -37,8 +38,7 @@ class HomeScreen extends StatelessWidget {
                   size: 22, color: AppColors.white),
               const SizedBox(width: 8),
               Text('STOP',
-                  style:
-                      inter(17, FontWeight.w700, AppColors.white, ls: 0.02)),
+                  style: inter(17, FontWeight.w700, AppColors.white, ls: 0.02)),
             ],
           ),
         ),
@@ -120,8 +120,7 @@ class HomeScreen extends StatelessWidget {
             left: 17,
             top: 53,
             child: Text(sub,
-                style:
-                    inter(15, FontWeight.w400, AppColors.muted, ls: -0.005)),
+                style: inter(15, FontWeight.w400, AppColors.muted, ls: -0.005)),
           ),
           // Exported Figma icon (58 x 58)
           art(iconFile, 84, 89, 58, 58),
@@ -137,87 +136,97 @@ class HomeScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          robotStatus(
-              left: 29,
-              top: 66,
-              gap: 16,
-              wifiSize: 22,
-              signalSize: 24,
-              batterySize: 26,
-              signalBars: true),
-          _stopPillBig(context),
-          Positioned(
-            left: 29,
-            top: 120,
-            child: Text('Welcome Back',
-                style: inter(34, FontWeight.w700, AppColors.ink,
-                    line: 40, ls: -0.03)),
-          ),
-          Positioned(
-            left: 29,
-            top: 162,
-            child: Text('Ready for a new survey?',
-                style: inter(18, FontWeight.w400, AppColors.muted,
-                    line: 24, ls: -0.005)),
-          ),
-          Positioned(
-            left: 29,
-            top: 196,
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                  color: AppColors.redBright,
-                  borderRadius: BorderRadius.circular(2)),
-            ),
-          ),
-          ..._newSurveyCard(context),
-          _actionCard(context, 29, 'Drive', 'Control movement',
-              'Home/010_ic_Icon.png', 1),
-          _actionCard(context, 205, 'Map', 'View & explore',
-              'Home/012_ic_Icon.png', 2),
-          // Sleep card (Figma: x 29, y 632, 338 x 84)
-          _card(
-            left: 29,
-            top: 632,
-            width: 338,
-            height: 84,
-            child: Stack(
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 55, 393, 385),
+              landscape: Rect.fromLTWH(0, 4, 426, 385),
               children: [
-                const Positioned(
-                  left: 19,
-                  top: 24,
-                  child: Icon(Icons.dark_mode_outlined,
-                      size: 34, color: AppColors.redBright),
+                robotStatus(
+                    left: 29,
+                    top: 66,
+                    gap: 16,
+                    wifiSize: 22,
+                    signalSize: 24,
+                    batterySize: 26,
+                    signalBars: true),
+                _stopPillBig(context),
+                Positioned(
+                  left: 29,
+                  top: 120,
+                  child: Text('Welcome Back',
+                      style: inter(34, FontWeight.w700, AppColors.ink,
+                          line: 40, ls: -0.03)),
                 ),
                 Positioned(
-                  left: 73,
-                  top: 17,
-                  child: Text('Sleep',
-                      style: inter(19, FontWeight.w700, AppColors.ink,
-                          ls: -0.015)),
+                  left: 29,
+                  top: 162,
+                  child: Text('Ready for a new survey?',
+                      style: inter(18, FontWeight.w400, AppColors.muted,
+                          line: 24, ls: -0.005)),
                 ),
                 Positioned(
-                  left: 73,
-                  top: 43,
-                  child: Text('Power saving mode',
-                      style: inter(15, FontWeight.w400, AppColors.muted,
-                          ls: -0.005)),
-                ),
-                Positioned(
-                  left: 263,
-                  top: 25,
-                  child: BlocBuilder<HomeCubit, HomeState>(
-                    builder: (context, state) => AppToggle(
-                      value: state.sleep,
-                      onChanged: context.read<HomeCubit>().setSleep,
-                    ),
+                  left: 29,
+                  top: 196,
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                        color: AppColors.redBright,
+                        borderRadius: BorderRadius.circular(2)),
                   ),
                 ),
-              ],
-            ),
-          ),
-          bottomNavBar(context, 0),
+                ..._newSurveyCard(context),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(18, 440, 357, 385),
+              landscape: Rect.fromLTWH(426, 4, 426, 385),
+              children: [
+                _actionCard(context, 29, 'Drive', 'Control movement',
+                    'Home/010_ic_Icon.png', 1),
+                _actionCard(context, 205, 'Map', 'View & explore',
+                    'Home/012_ic_Icon.png', 2),
+                // Sleep card (Figma: x 29, y 632, 338 x 84)
+                _card(
+                  left: 29,
+                  top: 632,
+                  width: 338,
+                  height: 84,
+                  child: Stack(
+                    children: [
+                      const Positioned(
+                        left: 19,
+                        top: 24,
+                        child: Icon(Icons.dark_mode_outlined,
+                            size: 34, color: AppColors.redBright),
+                      ),
+                      Positioned(
+                        left: 73,
+                        top: 17,
+                        child: Text('Sleep',
+                            style: inter(19, FontWeight.w700, AppColors.ink,
+                                ls: -0.015)),
+                      ),
+                      Positioned(
+                        left: 73,
+                        top: 43,
+                        child: Text('Power saving mode',
+                            style: inter(15, FontWeight.w400, AppColors.muted,
+                                ls: -0.005)),
+                      ),
+                      Positioned(
+                        left: 263,
+                        top: 25,
+                        child: BlocBuilder<HomeCubit, HomeState>(
+                          builder: (context, state) => AppToggle(
+                            value: state.sleep,
+                            onChanged: context.read<HomeCubit>().setSleep,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                bottomNavBar(context, 0),
+              ]),
         ],
       ),
     );

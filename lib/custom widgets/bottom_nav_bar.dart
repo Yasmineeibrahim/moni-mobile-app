@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/contol/screens/drive_screen.dart';
 import 'package:moni_app/contol/screens/nudge_screen.dart';
 import 'package:moni_app/home/screens/home_screen.dart';
@@ -226,8 +227,16 @@ class PhoneCanvas extends StatelessWidget {
   /// true for dark screens: the phone's clock and battery turn white.
   final bool lightStatusBar;
 
+  /// The portrait design size. Landscape screens use it turned sideways.
   final Size designSize;
   final Widget? backdrop;
+
+  /// Used instead of [backdrop] when the screen is wider than it is tall.
+  final Widget? landscapeBackdrop;
+
+  /// Design y (portrait, landscape) that must stay above the keyboard; the
+  /// whole design slides up just enough while the keyboard is open.
+  final ({double portrait, double landscape})? keepAboveKeyboard;
 
   const PhoneCanvas({
     super.key,
@@ -237,6 +246,8 @@ class PhoneCanvas extends StatelessWidget {
     this.lightStatusBar = false,
     this.designSize = const Size(kW, kH),
     this.backdrop,
+    this.landscapeBackdrop,
+    this.keepAboveKeyboard,
   });
 
   @override
@@ -256,14 +267,16 @@ class PhoneCanvas extends StatelessWidget {
         // empty bands around the design.
         body: DecoratedBox(
           decoration: BoxDecoration(gradient: gradient),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              ?backdrop,
-              LayoutBuilder(
+          child: LayoutBuilder(
+            builder: (context, screen) {
+              // Wider than tall: use the landscape layout, kept clear of the
+              // status bar and the camera cut-out.
+              final landscape = screen.maxWidth > screen.maxHeight;
+              final design = landscape ? designSize.flipped : designSize;
+              final canvas = LayoutBuilder(
                 builder: (context, box) {
-                  final sx = box.maxWidth / designSize.width;
-                  final sy = box.maxHeight / designSize.height;
+                  final sx = box.maxWidth / design.width;
+                  final sy = box.maxHeight / design.height;
                   final contain = math.min(sx, sy);
                   final cover = math.max(sx, sy);
                   // Phones are only a little taller or wider than the design:
@@ -271,28 +284,58 @@ class PhoneCanvas extends StatelessWidget {
                   // different shapes (tablet, desktop browser) show the whole
                   // design in the middle instead.
                   final scale = cover / contain <= 1.12 ? cover : contain;
+                  final lift = _keyboardLift(context, box, design, scale,
+                      landscape: landscape);
                   return ClipRect(
                     child: OverflowBox(
-                      minWidth: designSize.width,
-                      maxWidth: designSize.width,
-                      minHeight: designSize.height,
-                      maxHeight: designSize.height,
-                      child: Transform.scale(
-                        scale: scale,
-                        child: SizedBox(
-                            width: designSize.width,
-                            height: designSize.height,
-                            child: child),
+                      minWidth: design.width,
+                      maxWidth: design.width,
+                      minHeight: design.height,
+                      maxHeight: design.height,
+                      child: Transform.translate(
+                        offset: Offset(0, -lift),
+                        child: Transform.scale(
+                          scale: scale,
+                          child: SizedBox(
+                            width: design.width,
+                            height: design.height,
+                            child: CanvasLayout(
+                              landscape: landscape,
+                              portraitSize: designSize,
+                              child: child,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   );
                 },
-              ),
-            ],
+              );
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  ?(landscape ? landscapeBackdrop ?? backdrop : backdrop),
+                  landscape
+                      ? SafeArea(bottom: false, child: canvas)
+                      : canvas,
+                ],
+              );
+            },
           ),
         ),
       ),
     );
+  }
+
+  double _keyboardLift(
+      BuildContext context, BoxConstraints box, Size design, double scale,
+      {required bool landscape}) {
+    final anchor = keepAboveKeyboard;
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
+    if (anchor == null || keyboard <= 0) return 0;
+    final y = landscape ? anchor.landscape : anchor.portrait;
+    final onScreen = box.maxHeight / 2 + (y - design.height / 2) * scale;
+    return math.max(0, onScreen - (box.maxHeight - keyboard - 16));
   }
 }
 

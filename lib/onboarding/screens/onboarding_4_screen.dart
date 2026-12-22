@@ -4,6 +4,7 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/core/animation/shield_reveal.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 
 /// 04 Run Safety Inspections   (Figma: "iPhone 14 & 15 Pro - 5 · Gradient BG")
 class Onboarding4Screen extends StatelessWidget {
@@ -22,34 +23,46 @@ class Onboarding4Screen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          art('Onboarding 4/001_L_BG_Graphite.png', 0, 0, 393, 852),
-          // Rings expanding out of the red glow.
-          const Positioned.fill(
-            child: RippleRings(
-              center: Offset(269.6, 423.3),
-              minRadius: 62,
-              maxRadius: 272,
-              color: AppColors.redBright,
-            ),
-          ),
-          // Brackets open, then the shield and the helmet appear.
-          const Positioned(
-            left: 0,
-            top: 292,
-            width: 393,
-            height: 560,
-            child: ShieldReveal(),
-          ),
-          // The robot, in front of the hologram.
-          art('Onboarding 4/002_L_OB_Illustration.png', 0, 292, 393, 560),
-          onboardingCopy(
-            '04',
-            const [
-              [Seg('Run')],
-              [Seg('Safety '), Seg('Inspections', red: true)],
-            ],
-            'Detect hazards, ensure\ncompliance, and keep\nyour site safe.',
-          ),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 290, 393, 520),
+              landscape: Rect.fromLTWH(0, 0, 426, 393),
+              clip: true,
+              feather: 0.06,
+              children: [
+                art('Onboarding 4/001_L_BG_Graphite.png', 0, 0, 393, 852),
+                // Rings expanding out of the red glow.
+                const Positioned.fill(
+                  child: RippleRings(
+                    center: Offset(269.6, 423.3),
+                    minRadius: 62,
+                    maxRadius: 272,
+                    color: AppColors.redBright,
+                  ),
+                ),
+                // Brackets open, then the shield and the helmet appear.
+                const Positioned(
+                  left: 0,
+                  top: 292,
+                  width: 393,
+                  height: 560,
+                  child: ShieldReveal(),
+                ),
+                // The robot, in front of the hologram.
+                art('Onboarding 4/002_L_OB_Illustration.png', 0, 292, 393, 560),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 110, 393, 225),
+              landscape: Rect.fromLTWH(430, 70, 393, 225),
+              children: [
+                onboardingCopy(
+                  '04',
+                  const [
+                    [Seg('Run')],
+                    [Seg('Safety '), Seg('Inspections', red: true)],
+                  ],
+                  'Detect hazards, ensure\ncompliance, and keep\nyour site safe.',
+                ),
+              ]),
         ],
       ),
     );

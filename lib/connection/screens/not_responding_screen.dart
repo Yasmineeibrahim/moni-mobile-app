@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 
 // ---------------------------------------------------------------------------
 // Screen 11: MONI Not Responding   (Figma: "iPhone 14 & 15 Pro - 11")
@@ -103,43 +104,60 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          art('Not Responding/001_L_BG_Red_aura.png', 0, 0, 393, 852),
-          art('Not Responding/002_L_OB_Illustration.png', 0, 0, 393, 852),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 488,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 60, 393, 400),
+              landscape: Rect.fromLTWH(0, 0, 426, 393),
+              clip: true,
+              feather: 0.06,
               children: [
-                Text.rich(
-                  richLines(
-                    const [
-                      [Seg('MONI')],
-                      [Seg('Not Responding', red: true)],
+                art('Not Responding/001_L_BG_Red_aura.png', 0, 0, 393, 852),
+                art('Not Responding/002_L_OB_Illustration.png', 0, 0, 393, 852),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 480, 393, 125),
+              landscape: Rect.fromLTWH(430, 60, 393, 125),
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 488,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text.rich(
+                        richLines(
+                          const [
+                            [Seg('MONI')],
+                            [Seg('Not Responding', red: true)],
+                          ],
+                          inter(42, FontWeight.w700, AppColors.white,
+                              line: 46, ls: -0.025),
+                          red: AppColors.alertRed,
+                        ),
+                        textAlign: TextAlign.center,
+                        softWrap: false,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'It might be starting up.\nPlease wait a moment.',
+                        textAlign: TextAlign.center,
+                        style: inter(21, FontWeight.w400, AppColors.lightText,
+                            line: 28, ls: -0.01),
+                      ),
                     ],
-                    inter(42, FontWeight.w700, AppColors.white,
-                        line: 46, ls: -0.025),
-                    red: AppColors.alertRed,
                   ),
-                  textAlign: TextAlign.center,
-                  softWrap: false,
                 ),
-                const SizedBox(height: 16),
-                Text(
-                  'It might be starting up.\nPlease wait a moment.',
-                  textAlign: TextAlign.center,
-                  style: inter(21, FontWeight.w400, AppColors.lightText,
-                      line: 28, ls: -0.01),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(140, 690, 113, 113),
+              landscape: Rect.fromLTWH(585, 250, 113, 113),
+              children: [
+                Positioned(
+                  left: 154.5,
+                  top: 702,
+                  child: RotationTransition(turns: _spin, child: _spinner()),
                 ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 154.5,
-            top: 702,
-            child: RotationTransition(turns: _spin, child: _spinner()),
-          ),
+              ]),
         ],
       ),
     );

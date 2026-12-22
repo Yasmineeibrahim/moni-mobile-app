@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 
 // ---------------------------------------------------------------------------
 // Screen 16: Drive   (Figma: "iPhone 14 & 15 Pro - 16")
@@ -24,7 +25,11 @@ class DriveScreen extends StatelessWidget {
       [Icons.south_west, Icons.south, Icons.south_east],
     ];
     const commands = [
-      [DriveCommand.forwardLeft, DriveCommand.forward, DriveCommand.forwardRight],
+      [
+        DriveCommand.forwardLeft,
+        DriveCommand.forward,
+        DriveCommand.forwardRight
+      ],
       [DriveCommand.left, DriveCommand.stop, DriveCommand.right],
       [DriveCommand.backLeft, DriveCommand.back, DriveCommand.backRight],
     ];
@@ -85,33 +90,61 @@ class DriveScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          art('Drive/001_L_BG_Rings.png', 0, 0, 393, 852),
-          ...screenHeader(context, const [Seg('Drive')], 'Take manual control.'),
-          modeSwitch(context, 0, left: 269, top: 189),
-          ...keys,
-          Positioned(
-            left: 29,
-            top: 617,
-            child: PadButton(
-              width: 163,
-              height: 90,
-              onTap: () => cubit.drive(DriveCommand.rotateLeft),
-              child:
-                  const Icon(Icons.replay, size: 42, color: AppColors.ink),
-            ),
-          ),
-          Positioned(
-            left: 204,
-            top: 617,
-            child: PadButton(
-              width: 163,
-              height: 90,
-              onTap: () => cubit.drive(DriveCommand.rotateRight),
-              child:
-                  const Icon(Icons.refresh, size: 42, color: AppColors.ink),
-            ),
-          ),
-          bottomNavBar(context, 1),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 238, 355, 375),
+              landscape: Rect.fromLTWH(426, 0, 426, 393),
+              clip: true,
+              feather: 0.06,
+              children: [
+                art('Drive/001_L_BG_Rings.png', 0, 0, 393, 852),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 55, 393, 170),
+              landscape: Rect.fromLTWH(16, 6, 393, 170),
+              children: [
+                ...screenHeader(
+                    context, const [Seg('Drive')], 'Take manual control.'),
+                modeSwitch(context, 0, left: 269, top: 189),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 238, 355, 375),
+              landscape: Rect.fromLTWH(426, 0, 426, 393),
+              children: [
+                ...keys,
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 610, 355, 104),
+              landscape: Rect.fromLTWH(35, 184, 355, 104),
+              children: [
+                Positioned(
+                  left: 29,
+                  top: 617,
+                  child: PadButton(
+                    width: 163,
+                    height: 90,
+                    onTap: () => cubit.drive(DriveCommand.rotateLeft),
+                    child: const Icon(Icons.replay,
+                        size: 42, color: AppColors.ink),
+                  ),
+                ),
+                Positioned(
+                  left: 204,
+                  top: 617,
+                  child: PadButton(
+                    width: 163,
+                    height: 90,
+                    onTap: () => cubit.drive(DriveCommand.rotateRight),
+                    child: const Icon(Icons.refresh,
+                        size: 42, color: AppColors.ink),
+                  ),
+                ),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 738, 355, 85),
+              landscape: Rect.fromLTWH(35, 302, 355, 85),
+              children: [
+                bottomNavBar(context, 1),
+              ]),
         ],
       ),
     );

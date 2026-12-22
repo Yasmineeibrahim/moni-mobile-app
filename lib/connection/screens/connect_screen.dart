@@ -8,6 +8,7 @@ import 'package:moni_app/connection/screens/connecting_screen.dart';
 import 'package:moni_app/core/animation/dot_wave.dart';
 import 'package:moni_app/core/animation/robot_id_tag.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 
 // ---------------------------------------------------------------------------
 // Screen 8: Connect Your Robot   (Figma: "iPhone 14 & 15 Pro - 8")
@@ -114,7 +115,6 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
       child: TextField(
         controller: _controller,
         focusNode: _focus,
-        autofocus: true,
         keyboardType: TextInputType.number,
         inputFormatters: [
           FilteringTextInputFormatter.digitsOnly,
@@ -140,6 +140,7 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
       buildWhen: (a, b) => a.robotId != b.robotId,
       builder: (context, state) {
         return PhoneCanvas(
+          keepAboveKeyboard: (portrait: 695, landscape: 282),
           gradient: const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
@@ -149,72 +150,96 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              art('Connect Your Robot/001_L_BG_Red_haze.png', 0, 0, 393, 852),
-              const Positioned(
-                left: 0,
-                top: 250,
-                width: 393,
-                height: 330,
-                child: DotWave(
-                  centerX: 0.44,
-                  turns: 1.8,
-                  intensity: 1.6,
-                  rows: 26,
-                  cols: 32,
-                ),
-              ),
-              art('Connect Your Robot/002_L_OB_Illustration.png', 0, 0, 393, 852),
-              const Positioned(
-                left: 196.7,
-                top: 396.1,
-                width: 360 * 0.525,
-                height: 170 * 0.525,
-                child: FittedBox(child: RobotIdTag()),
-              ),
-              Positioned(
-                left: 28,
-                top: 122,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+              CanvasZone(
+                  portrait: Rect.fromLTWH(0, 240, 393, 370),
+                  landscape: Rect.fromLTWH(0, 0, 426, 393),
+                  clip: true,
+                  feather: 0.06,
                   children: [
-                    Text.rich(
-                      richLines(
-                        const [
-                          [Seg('Connect')],
-                          [Seg('Your '), Seg('Robot', red: true)],
-                        ],
-                        inter(44, FontWeight.w700, AppColors.ink,
-                            line: 44, ls: -0.025),
+                    art('Connect Your Robot/001_L_BG_Red_haze.png', 0, 0, 393,
+                        852),
+                    const Positioned(
+                      left: 0,
+                      top: 250,
+                      width: 393,
+                      height: 330,
+                      child: DotWave(
+                        centerX: 0.44,
+                        turns: 1.8,
+                        intensity: 1.6,
+                        rows: 26,
+                        cols: 32,
                       ),
-                      softWrap: false,
                     ),
-                    const SizedBox(height: 14),
-                    Text(
-                      'Enter the ID number located\nat the back of the robot.',
-                      softWrap: false,
-                      style: inter(20, FontWeight.w400, AppColors.body,
-                          line: 26, ls: -0.01),
+                    art('Connect Your Robot/002_L_OB_Illustration.png', 0, 0,
+                        393, 852),
+                    const Positioned(
+                      left: 196.7,
+                      top: 396.1,
+                      width: 360 * 0.525,
+                      height: 170 * 0.525,
+                      child: FittedBox(child: RobotIdTag()),
                     ),
-                  ],
-                ),
-              ),
-              Positioned(
-                  left: 50,
-                  top: 631,
-                  width: 292,
-                  height: 54,
-                  child: _idBox(state.robotId)),
-              Positioned(
-                left: 29,
-                top: 756,
-                child: PrimaryButton(
-                  label: 'Connect',
-                  // Greyed out until all 5 digits are typed (as in the Figma
-                  // "Disabled" button state).
-                  onTap: state.isIdComplete ? _connect : null,
-                ),
-              ),
+                  ]),
+              CanvasZone(
+                  portrait: Rect.fromLTWH(0, 110, 393, 180),
+                  landscape: Rect.fromLTWH(430, 24, 393, 180),
+                  children: [
+                    Positioned(
+                      left: 28,
+                      top: 122,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text.rich(
+                            richLines(
+                              const [
+                                [Seg('Connect')],
+                                [Seg('Your '), Seg('Robot', red: true)],
+                              ],
+                              inter(44, FontWeight.w700, AppColors.ink,
+                                  line: 44, ls: -0.025),
+                            ),
+                            softWrap: false,
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            'Enter the ID number located\nat the back of the robot.',
+                            softWrap: false,
+                            style: inter(20, FontWeight.w400, AppColors.body,
+                                line: 26, ls: -0.01),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]),
+              CanvasZone(
+                  portrait: Rect.fromLTWH(40, 625, 312, 66),
+                  landscape: Rect.fromLTWH(466, 212, 312, 66),
+                  children: [
+                    Positioned(
+                        left: 50,
+                        top: 631,
+                        width: 292,
+                        height: 54,
+                        child: _idBox(state.robotId)),
+                  ]),
+              CanvasZone(
+                  portrait: Rect.fromLTWH(25, 750, 346, 74),
+                  landscape: Rect.fromLTWH(451, 296, 346, 74),
+                  children: [
+                    Positioned(
+                      left: 29,
+                      top: 756,
+                      child: PrimaryButton(
+                        label: 'Connect',
+                        // Greyed out until all 5 digits are typed (as in the Figma
+                        // "Disabled" button state).
+                        onTap: state.isIdComplete ? _connect : null,
+                      ),
+                    ),
+                  ]),
             ],
           ),
         );

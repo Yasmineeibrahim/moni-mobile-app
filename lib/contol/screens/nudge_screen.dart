@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 
 // ---------------------------------------------------------------------------
 // Screen 17: Nudge   (Figma: "iPhone 14 & 15 Pro - 17")
@@ -61,64 +62,91 @@ class NudgeScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          art('Nudge/001_L_BG_Glow.png', 0, 0, 393, 852),
-          ...screenHeader(
-              context, const [Seg('Nudge')], 'Small moves, exact distance.'),
-          modeSwitch(context, 1, left: 260, top: 143),
-          // The live dial
-          Positioned(
-            left: 58,
-            top: 236,
-            width: _dialSize,
-            height: _dialSize,
-            child: GestureDetector(
-              onPanStart: (d) => _dialDrag(cubit, d.localPosition),
-              onPanUpdate: (d) => _dialDrag(cubit, d.localPosition),
-              onTapDown: (d) => _dialDrag(cubit, d.localPosition),
-              child: Stack(
-                children: [
-                  CustomPaint(
-                    size: const Size(_dialSize, _dialSize),
-                    painter: _DialPainter(
-                        s.angle, s.distanceFraction, s.speedFraction),
+          CanvasZone(
+              portrait: Rect.fromLTWH(40, 226, 313, 300),
+              landscape: Rect.fromLTWH(476, 0, 313, 300),
+              clip: true,
+              feather: 0.06,
+              children: [
+                art('Nudge/001_L_BG_Glow.png', 0, 0, 393, 852),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 55, 393, 165),
+              landscape: Rect.fromLTWH(16, 4, 393, 165),
+              children: [
+                ...screenHeader(context, const [Seg('Nudge')],
+                    'Small moves, exact distance.'),
+                modeSwitch(context, 1, left: 260, top: 143),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(40, 226, 313, 300),
+              landscape: Rect.fromLTWH(476, 0, 313, 300),
+              children: [
+                // The live dial
+                Positioned(
+                  left: 58,
+                  top: 236,
+                  width: _dialSize,
+                  height: _dialSize,
+                  child: GestureDetector(
+                    onPanStart: (d) => _dialDrag(cubit, d.localPosition),
+                    onPanUpdate: (d) => _dialDrag(cubit, d.localPosition),
+                    onTapDown: (d) => _dialDrag(cubit, d.localPosition),
+                    child: Stack(
+                      children: [
+                        CustomPaint(
+                          size: const Size(_dialSize, _dialSize),
+                          painter: _DialPainter(
+                              s.angle, s.distanceFraction, s.speedFraction),
+                        ),
+                        const Center(child: _RobotBadge()),
+                      ],
+                    ),
                   ),
-                  const Center(child: _RobotBadge()),
-                ],
-              ),
-            ),
-          ),
-          ..._column(
-            left: 29,
-            label: 'Distance',
-            value: '${s.distance.toStringAsFixed(2)} m',
-            fraction: s.distanceFraction,
-            onChanged: cubit.setDistanceFraction,
-          ),
-          ..._column(
-            left: 146,
-            label: 'Angle',
-            value: '${s.angle.round()}°',
-            fraction: s.angleFraction,
-            onChanged: cubit.setAngleFraction,
-          ),
-          ..._column(
-            left: 263,
-            label: 'Speed',
-            value: '${s.speed.toStringAsFixed(1)} m/s',
-            fraction: s.speedFraction,
-            onChanged: cubit.setSpeedFraction,
-          ),
-          Positioned(
-            left: 29,
-            top: 661,
-            child: PrimaryButton(
-              label: 'Move',
-              arrow: false,
-              leading: Icons.arrow_upward,
-              onTap: cubit.move,
-            ),
-          ),
-          bottomNavBar(context, 1),
+                ),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 545, 355, 180),
+              landscape: Rect.fromLTWH(35, 175, 355, 180),
+              children: [
+                ..._column(
+                  left: 29,
+                  label: 'Distance',
+                  value: '${s.distance.toStringAsFixed(2)} m',
+                  fraction: s.distanceFraction,
+                  onChanged: cubit.setDistanceFraction,
+                ),
+                ..._column(
+                  left: 146,
+                  label: 'Angle',
+                  value: '${s.angle.round()}°',
+                  fraction: s.angleFraction,
+                  onChanged: cubit.setAngleFraction,
+                ),
+                ..._column(
+                  left: 263,
+                  label: 'Speed',
+                  value: '${s.speed.toStringAsFixed(1)} m/s',
+                  fraction: s.speedFraction,
+                  onChanged: cubit.setSpeedFraction,
+                ),
+                Positioned(
+                  left: 29,
+                  top: 661,
+                  child: PrimaryButton(
+                    label: 'Move',
+                    arrow: false,
+                    leading: Icons.arrow_upward,
+                    onTap: cubit.move,
+                  ),
+                ),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 738, 355, 85),
+              landscape: Rect.fromLTWH(461, 305, 355, 85),
+              children: [
+                bottomNavBar(context, 1),
+              ]),
         ],
       ),
     );
@@ -309,8 +337,7 @@ class _DialPainter extends CustomPainter {
       final n = (2 * math.pi * r / 8).round();
       for (var i = 0; i < n; i++) {
         final a = i * 2 * math.pi / n;
-        canvas.drawCircle(
-            c + Offset(math.sin(a), -math.cos(a)) * r, 1.1, dot);
+        canvas.drawCircle(c + Offset(math.sin(a), -math.cos(a)) * r, 1.1, dot);
       }
     }
 

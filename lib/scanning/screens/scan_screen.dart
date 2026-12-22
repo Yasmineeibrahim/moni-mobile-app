@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
 
 // ---------------------------------------------------------------------------
@@ -54,95 +55,120 @@ class _ScanScreenState extends State<ScanScreen>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          art('Scan/001_L_BG_Glow.png', 0, 0, 393, 852),
-          robotStatus(onlineDot: true, greenBattery: true),
-          stopPillSmall(top: 68, onTap: () => openOnHold(context)),
-          // Big "SCAN" word with a grey-to-red fade
-          Positioned(
-            left: 30,
-            top: 141,
-            width: 335,
-            height: 200,
-            child: ShaderMask(
-              blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => const LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [Color(0xFF5E5E63), AppColors.redBright],
-              ).createShader(r),
-              child: FittedBox(
-                fit: BoxFit.contain,
-                child: Text(
-                  'SCAN',
-                  style: GoogleFonts.anton(
-                      fontSize: 200, height: 1, color: AppColors.white),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 250, 393, 300),
+              landscape: Rect.fromLTWH(0, 0, 426, 393),
+              clip: true,
+              feather: 0.06,
+              children: [
+                art('Scan/001_L_BG_Glow.png', 0, 0, 393, 852),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 55, 393, 290),
+              landscape: Rect.fromLTWH(426, 0, 426, 255),
+              children: [
+                robotStatus(onlineDot: true, greenBattery: true),
+                stopPillSmall(top: 68, onTap: () => openOnHold(context)),
+                // Big "SCAN" word with a grey-to-red fade
+                Positioned(
+                  left: 30,
+                  top: 141,
+                  width: 335,
+                  height: 200,
+                  child: ShaderMask(
+                    blendMode: BlendMode.srcIn,
+                    shaderCallback: (r) => const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [Color(0xFF5E5E63), AppColors.redBright],
+                    ).createShader(r),
+                    child: FittedBox(
+                      fit: BoxFit.contain,
+                      child: Text(
+                        'SCAN',
+                        style: GoogleFonts.anton(
+                            fontSize: 200, height: 1, color: AppColors.white),
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
-          artW('Scan/012_L_OB_House_model.png', 0, 262, 393),
-          Positioned(
-            left: 0,
-            right: 0,
-            top: 626,
-            child: Text(
-              done ? 'MONI is scanning…' : 'Press & Hold to start scanning',
-              textAlign: TextAlign.center,
-              style: inter(18, FontWeight.w600, AppColors.ink, ls: -0.01),
-            ),
-          ),
-          // Red "Press & Hold" button (Figma: x 29, y 662, 338 x 56).
-          // While held, a light bar fills it; when full, scanning starts.
-          Positioned(
-            left: 29,
-            top: 662,
-            width: 338,
-            height: 56,
-            child: GestureDetector(
-              onTapDown: (_) {
-                if (!done) _hold.forward();
-              },
-              onTapUp: (_) => _release(),
-              onTapCancel: _release,
-              child: AnimatedBuilder(
-                animation: _hold,
-                builder: (context, _) {
-                  return Container(
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      gradient: AppColors.primaryGradient,
-                      borderRadius: BorderRadius.circular(28),
-                      boxShadow: const [
-                        BoxShadow(
-                            color: AppColors.buttonShadow,
-                            blurRadius: 10,
-                            offset: Offset(0, 8)),
-                      ],
-                    ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Positioned.fill(
-                          child: Align(
-                            alignment: Alignment.centerLeft,
-                            child: FractionallySizedBox(
-                              widthFactor: _hold.value,
-                              heightFactor: 1,
-                              child: const ColoredBox(
-                                  color: Color(0x33FFFFFF)),
-                            ),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(0, 250, 393, 300),
+              landscape: Rect.fromLTWH(0, 0, 426, 393),
+              children: [
+                artW('Scan/012_L_OB_House_model.png', 0, 262, 393),
+              ]),
+          CanvasZone(
+              portrait: Rect.fromLTWH(20, 618, 355, 105),
+              landscape: Rect.fromLTWH(461, 268, 355, 105),
+              children: [
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 626,
+                  child: Text(
+                    done
+                        ? 'MONI is scanning…'
+                        : 'Press & Hold to start scanning',
+                    textAlign: TextAlign.center,
+                    style: inter(18, FontWeight.w600, AppColors.ink, ls: -0.01),
+                  ),
+                ),
+                // Red "Press & Hold" button (Figma: x 29, y 662, 338 x 56).
+                // While held, a light bar fills it; when full, scanning starts.
+                Positioned(
+                  left: 29,
+                  top: 662,
+                  width: 338,
+                  height: 56,
+                  child: GestureDetector(
+                    onTapDown: (_) {
+                      if (!done) _hold.forward();
+                    },
+                    onTapUp: (_) => _release(),
+                    onTapCancel: _release,
+                    child: AnimatedBuilder(
+                      animation: _hold,
+                      builder: (context, _) {
+                        return Container(
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            gradient: AppColors.primaryGradient,
+                            borderRadius: BorderRadius.circular(28),
+                            boxShadow: const [
+                              BoxShadow(
+                                  color: AppColors.buttonShadow,
+                                  blurRadius: 10,
+                                  offset: Offset(0, 8)),
+                            ],
                           ),
-                        ),
-                        Text(done ? 'Scanning…' : 'Press & Hold',
-                            style: inter(17, FontWeight.w600, AppColors.white,
-                                ls: -0.01)),
-                      ],
+                          child: Stack(
+                            alignment: Alignment.center,
+                            children: [
+                              Positioned.fill(
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: FractionallySizedBox(
+                                    widthFactor: _hold.value,
+                                    heightFactor: 1,
+                                    child: const ColoredBox(
+                                        color: Color(0x33FFFFFF)),
+                                  ),
+                                ),
+                              ),
+                              Text(done ? 'Scanning…' : 'Press & Hold',
+                                  style: inter(
+                                      17, FontWeight.w600, AppColors.white,
+                                      ls: -0.01)),
+                            ],
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
-            ),
-          ),
+                  ),
+                ),
+              ]),
         ],
       ),
     );
