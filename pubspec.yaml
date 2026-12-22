@@ -9,6 +9,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
+  google_fonts: ^8.2.1
 
 dev_dependencies:
   flutter_test:
@@ -17,3 +19,24 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Flutter does not include sub-folders automatically: list each one.
+  assets:
+    - "assets/images/Onboarding 1/"
+    - "assets/images/Onboarding 2/"
+    - "assets/images/Onboarding 3/"
+    - "assets/images/Onboarding 4/"
+    - "assets/images/Onboarding 5/"
+    - "assets/images/Onboarding 6/"
+    - "assets/images/Connect Your Robot/"
+    - "assets/images/Connecting/"
+    - "assets/images/Connected/"
+    - "assets/images/Not Responding/"
+    - "assets/images/Wi-Fi Setup/"
+    - "assets/images/Home/"
+    - "assets/images/On Hold/"
+    - "assets/images/Drive/"
+    - "assets/images/Nudge/"
+    - "assets/images/Capture/"
+    - "assets/images/Draw Zone/"
+    - "assets/images/Scan/"
