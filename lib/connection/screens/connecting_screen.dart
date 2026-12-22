@@ -5,6 +5,7 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
 import 'package:moni_app/connection/screens/connected_screen.dart';
 import 'package:moni_app/connection/screens/not_responding_screen.dart';
+import 'package:moni_app/core/animation/radar_sweep.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 
@@ -67,8 +68,15 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                 feather: 0.06,
                 children: [
                   art('Connecting/001_L_BG_Radar_glow.png', 0, 0, 388.2, 852),
-                  // Radar disc (300 px) centred at x 197, y 347; the export adds its glow.
-                  art('Connecting/003_L_OB_Radar.png', 3, 167, 388, 388),
+                  // Radar disc (300 px) centred at x 197, y 347, with the
+                  // sweep turning around it.
+                  const Positioned(
+                    left: 3,
+                    top: 167,
+                    width: 388,
+                    height: 388,
+                    child: RadarSweep(),
+                  ),
                 ]),
             CanvasZone(
                 portrait: Rect.fromLTWH(0, 558, 393, 125),
