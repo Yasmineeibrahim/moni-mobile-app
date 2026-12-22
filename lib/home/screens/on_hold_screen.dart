@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 
@@ -29,6 +31,21 @@ class OnHoldScreen extends StatelessWidget {
               children: [
                 art('On Hold/001_L_BG_Circle.png', 140, 120, 253, 600),
                 art('On Hold/002_L_OB_Illustration.png', 16, 226, 372, 346),
+                const Positioned.fill(
+                  child: RippleRings(
+                    center: Offset(214, 456),
+                    minRadius: 25,
+                    maxRadius: 125,
+                    squash: 0.327,
+                    dashed: false,
+                    count: 4,
+                    color: AppColors.redBright,
+                    maxOpacity: 0.9,
+                    strokeWidth: 1.6,
+                    duration: Duration(seconds: 4),
+                  ),
+                ),
+                art('On Hold/037_p_Pin.png', 148.67, 292.67, 131.67, 162.67),
               ]),
           CanvasZone(
               portrait: Rect.fromLTWH(0, 55, 393, 170),
