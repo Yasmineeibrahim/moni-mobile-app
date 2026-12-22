@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
@@ -26,6 +27,21 @@ class CaptureScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
+          const CanvasZone(
+              portrait: Rect.fromLTWH(163, 0, 230, 290),
+              landscape: Rect.fromLTWH(622, 0, 230, 290),
+              clip: true,
+              children: [
+                Positioned.fill(
+                  child: RippleRings(
+                    center: Offset(382.1, 69.8),
+                    minRadius: 30,
+                    maxRadius: 215,
+                    color: AppColors.redBright,
+                    maxOpacity: 0.32,
+                  ),
+                ),
+              ]),
           CanvasZone(
               portrait: Rect.fromLTWH(0, 225, 393, 300),
               landscape: Rect.fromLTWH(0, 0, 426, 300),
