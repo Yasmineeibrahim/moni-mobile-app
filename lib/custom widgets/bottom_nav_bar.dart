@@ -8,6 +8,7 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/custom widgets/canvas_zone.dart';
 import 'package:moni_app/contol/screens/drive_screen.dart';
 import 'package:moni_app/contol/screens/eyes_screen.dart';
+import 'package:moni_app/contol/screens/nearby_screen.dart';
 import 'package:moni_app/contol/screens/nudge_screen.dart';
 import 'package:moni_app/home/screens/home_screen.dart';
 import 'package:moni_app/home/screens/on_hold_screen.dart';
@@ -519,7 +520,7 @@ Widget modeSwitch(BuildContext context, int active,
         } else if (i == 2) {
           replaceAll(context, const EyesScreen());
         } else {
-          debugPrint('Mode $i pressed (screen not built yet)');
+          replaceAll(context, const NearbyScreen());
         }
       },
       child: Container(
