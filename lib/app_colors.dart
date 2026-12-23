@@ -32,6 +32,7 @@ class AppColors {
   static const canvas = Color(0xFFF5F5F6);
   static const darkCanvas = Color(0xFF1B1B1D);
   static const line = Color(0xFFECECEF);
+  static const divider = Color(0xFFDEDEE3);
   static const cardBorder = Color(0xFFEFEFF2);
   static const lightGrey = Color(0xFFE5E5EA);
   static const track = Color(0xFFE9E9EC);
