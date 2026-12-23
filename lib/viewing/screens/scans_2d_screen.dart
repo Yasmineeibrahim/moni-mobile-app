@@ -3,25 +3,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/core/animation/robot_pulse.dart';
 import 'package:moni_app/core/models/pill_style.dart';
-import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/circle_button.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/plan_image.dart';
 import 'package:moni_app/custom widgets/saved_spaces.dart';
-import 'package:moni_app/custom widgets/scans_title.dart';
+import 'package:moni_app/custom widgets/scans_header.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/segment_switch.dart';
-import 'package:moni_app/custom widgets/title_header.dart';
 import 'package:moni_app/viewing/cubits/viewing_cubit.dart';
-import 'package:moni_app/viewing/screens/scans_2d_options_screen.dart';
 
 class Scans2dScreen extends StatelessWidget {
   const Scans2dScreen({super.key});
-
-  static const _chipLeft = 211.0;
-  static const _chipWidth = 155.0;
 
   @override
   Widget build(BuildContext context) {
@@ -45,105 +37,7 @@ class Scans2dScreen extends StatelessWidget {
             portrait: const Rect.fromLTWH(0, 55, 393, 245),
             landscape: const Rect.fromLTWH(10, 0, 393, 245),
             children: [
-              const TitleHeader(),
-              const ScansTitle(ghost: '2D'),
-              Positioned(
-                left: _chipLeft,
-                top: 121,
-                child: PillButton(
-                  label: 'Live',
-                  icon: Icons.circle,
-                  iconSize: 9,
-                  style: s.live ? PillStyle.tint : PillStyle.white,
-                  width: _chipWidth,
-                  height: 36,
-                  fontSize: 15,
-                  weight: FontWeight.w500,
-                  pad: 14,
-                  spread: true,
-                  onTap: cubit.toggleLive,
-                ),
-              ),
-              Positioned(
-                left: _chipLeft,
-                top: 167,
-                child: PillButton(
-                  label: 'Walls',
-                  icon: Icons.view_in_ar_outlined,
-                  iconSize: 18,
-                  style: s.walls ? PillStyle.tint : PillStyle.white,
-                  width: _chipWidth,
-                  height: 36,
-                  fontSize: 15,
-                  weight: FontWeight.w500,
-                  pad: 12,
-                  spread: true,
-                  onTap: cubit.toggleWalls,
-                ),
-              ),
-              Positioned(
-                left: _chipLeft,
-                top: 213,
-                child: PillButton(
-                  label: 'Clean Map',
-                  icon: Icons.visibility_off_outlined,
-                  iconSize: 18,
-                  style: s.cleanMap ? PillStyle.tint : PillStyle.white,
-                  width: _chipWidth,
-                  height: 36,
-                  fontSize: 15,
-                  weight: FontWeight.w500,
-                  pad: 12,
-                  spread: true,
-                  onTap: cubit.toggleCleanMap,
-                ),
-              ),
-              Positioned(
-                left: _chipLeft,
-                top: 259,
-                child: PillButton(
-                  label: 'Calibrate laser',
-                  icon: Icons.gps_fixed,
-                  iconSize: 18,
-                  style: PillStyle.outline,
-                  width: _chipWidth,
-                  height: 37,
-                  fontSize: 15,
-                  weight: FontWeight.w500,
-                  pad: 12,
-                  spread: true,
-                  onTap: cubit.calibrate,
-                ),
-              ),
-              SegmentSwitch(
-                left: 21,
-                top: 253,
-                width: 124,
-                height: 40,
-                labels: const ['2D', '3D'],
-                icons: const [null, Icons.view_in_ar_outlined],
-                index: 0,
-                fontSize: 15,
-                onChanged: (i) {
-                  if (i == 1) {
-                    debugPrint('3D view pressed (screen not built yet)');
-                  }
-                },
-              ),
-              Positioned(
-                left: 151,
-                top: 256,
-                child: CircleButton(
-                  icon: Icons.more_horiz,
-                  size: 32,
-                  onTap: () {
-                    cubit.openSheet();
-                    Navigator.of(context)
-                        .push(sheetRoute(const Scans2dOptionsScreen()))
-                        .then((_) => cubit.closeSheet());
-                  },
-                ),
-              ),
+              ScansHeader(view: 0),
             ],
           ),
           ScreenSection(

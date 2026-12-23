@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:moni_app/core/animation/model_sway.dart';
 import 'package:moni_app/custom widgets/anim_image.dart';
 
 class PlanImage extends StatelessWidget {
@@ -9,6 +10,7 @@ class PlanImage extends StatelessWidget {
   final double width;
   final double height;
   final bool visible;
+  final bool sway;
 
   const PlanImage(
     this.file, {
@@ -18,6 +20,7 @@ class PlanImage extends StatelessWidget {
     required this.width,
     required this.height,
     this.visible = true,
+    this.sway = false,
   });
 
   @override
@@ -33,7 +36,9 @@ class PlanImage extends StatelessWidget {
         child: AnimatedOpacity(
           opacity: visible ? 1 : 0,
           duration: const Duration(milliseconds: 300),
-          child: AnimImage('lib/assets/images/$file'),
+          child: sway
+              ? ModelSway(child: AnimImage('lib/assets/images/$file'))
+              : AnimImage('lib/assets/images/$file'),
         ),
       ),
     );

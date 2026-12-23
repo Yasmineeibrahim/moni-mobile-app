@@ -6,8 +6,8 @@ import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/viewing/cubits/viewing_cubit.dart';
 
-class Scans2dOptionsScreen extends StatelessWidget {
-  const Scans2dOptionsScreen({super.key});
+class ScanOptionsScreen extends StatelessWidget {
+  const ScanOptionsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
