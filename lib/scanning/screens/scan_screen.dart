@@ -6,12 +6,13 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/hold_overlay.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/status_icons.dart';
 import 'package:moni_app/custom widgets/stop_button.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
+import 'package:moni_app/scanning/screens/live_map_screen.dart';
 
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
@@ -38,7 +39,11 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
       ..addStatusListener((s) {
         if (s == AnimationStatus.completed && mounted && !_scanning) {
           context.read<ScanningCubit>().startScan();
-          _settle.forward(from: 0);
+          _settle.forward(from: 0).then((_) {
+            if (mounted) {
+              Navigator.of(context).push(fadeRoute(const LiveMapScreen()));
+            }
+          });
         }
       });
     if (_scanning) {

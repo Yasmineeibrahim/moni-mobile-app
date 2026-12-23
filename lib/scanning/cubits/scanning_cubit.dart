@@ -20,4 +20,14 @@ class ScanningCubit extends Cubit<ScanningState> {
         'come back ${state.comeBackAfter}');
     emit(state.copyWith(scanning: true));
   }
+
+  void togglePause() {
+    debugPrint(state.paused ? 'Scan resumed' : 'Scan paused');
+    emit(state.copyWith(paused: !state.paused));
+  }
+
+  void wrapUp() {
+    debugPrint('Scan wrapped up at ${(state.progress * 100).round()}%');
+    emit(state.copyWith(scanning: false, paused: false));
+  }
 }

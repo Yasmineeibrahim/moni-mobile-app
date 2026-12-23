@@ -18,6 +18,7 @@ class AppColors {
   static const ink = Color(0xFF111111);
   static const body = Color(0xFF3A3A3C);
   static const muted = Color(0xFF5A5A5E);
+  static const label = Color(0xFF6E6E73);
   static const step = Color(0xFF8E8E93);
   static const iconGrey = Color(0xFF3A3A3C);
   static const hint = Color(0xFFA1A1A6);
