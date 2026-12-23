@@ -28,7 +28,8 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
   void initState() {
     super.initState();
     _spin = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 1200))
+        // One full turn of each coin; the wave goes once around the ring.
+        vsync: this, duration: const Duration(milliseconds: 2000))
       ..repeat();
     // After a few seconds go back to the ID screen so you can try again.
     _timer = Timer(const Duration(seconds: 4), () {
@@ -45,47 +46,74 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
     super.dispose();
   }
 
-  // 8 bars of 9 x 18 around an 84 x 84 circle (Figma "OB · Spinner").
+  // 8 "coin" dots around an 84 x 84 circle. Each coin spins on the axis that
+  // points to the centre of the loader: face-on it is a full circle, edge-on
+  // it is a thin line. Each coin is a step behind the one before it, so the
+  // spin travels around the ring like a wave.
+  static const _dotCount = 8;
+  static const _dotSize = 16.0;
+  static const _boxSize = 84.0;
+
   Widget _spinner() {
-    const colors = [
-      AppColors.alertRed,
-      Colors.white,
-      Color(0xFFF9B4B8),
-      Color(0xFFF5767D),
-      AppColors.alertRed,
-      AppColors.alertRed,
-      AppColors.alertRed,
-      AppColors.alertRed,
-    ];
     return SizedBox(
-      width: 84,
-      height: 84,
-      child: Stack(
-        children: [
-          for (var i = 0; i < 8; i++)
-            Transform.rotate(
-              angle: i * math.pi / 4,
-              child: Align(
-                alignment: Alignment.topCenter,
-                child: Container(
-                  width: 9,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: colors[i],
-                    borderRadius: BorderRadius.circular(4.5),
-                    boxShadow: [
-                      BoxShadow(
-                        color: i == 1
-                            ? const Color(0x8CFFD6D8)
-                            : const Color(0x8CFF2A33),
-                        blurRadius: 8,
+      width: _boxSize,
+      height: _boxSize,
+      child: AnimatedBuilder(
+        animation: _spin,
+        builder: (context, _) {
+          const radius = (_boxSize - _dotSize) / 2;
+          return Stack(
+            children: [
+              for (var i = 0; i < _dotCount; i++)
+                () {
+                  // Where the coin sits on the ring.
+                  final angle = -math.pi / 2 + i * 2 * math.pi / _dotCount;
+                  // How far it has turned on its own axis.
+                  final turn =
+                      2 * math.pi * _spin.value - i * 2 * math.pi / _dotCount;
+                  final facing = math.cos(turn); // 1 front, 0 edge, -1 back
+                  // Squash across the ring direction; keep a sliver edge-on
+                  // so the coin never fully disappears.
+                  final squash = math.max(facing.abs(), 0.12);
+                  final front = facing >= 0;
+                  return Positioned(
+                    left: radius + radius * math.cos(angle),
+                    top: radius + radius * math.sin(angle),
+                    child: Transform(
+                      alignment: Alignment.center,
+                      // Turn so local x points to the centre, then squash y.
+                      transform: Matrix4.rotationZ(angle)
+                        ..scaleByDouble(1.0, squash, 1.0, 1.0),
+                      child: Opacity(
+                        opacity: 0.35 + 0.65 * facing.abs(),
+                        child: Container(
+                          width: _dotSize,
+                          height: _dotSize,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            // Front face bright red, back face darker red.
+                            gradient: RadialGradient(
+                              center: const Alignment(-0.3, -0.3),
+                              colors: front
+                                  ? const [Color(0xFFFF6A70), AppColors.alertRed]
+                                  : const [Color(0xFFC21A22), Color(0xFF7A0E14)],
+                            ),
+                            boxShadow: [
+                              if (facing > 0.85)
+                                const BoxShadow(
+                                  color: Color(0xAAFF2A33),
+                                  blurRadius: 10,
+                                ),
+                            ],
+                          ),
+                        ),
                       ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
+                    ),
+                  );
+                }(),
+            ],
+          );
+        },
       ),
     );
   }
@@ -111,7 +139,19 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
               feather: 0.06,
               children: [
                 art('Not Responding/001_L_BG_Red_aura.png', 0, 0, 393, 852),
-                art('Not Responding/002_L_OB_Illustration.png', 0, 0, 393, 852),
+                // Original single layer (white-cored outline):
+                // art('Not Responding/002_L_OB_Illustration.png', 0, 0, 393, 852),
+                // Robot body, dimmed.
+                Positioned.fill(
+                  child: Opacity(
+                    opacity: 0.5,
+                    child: Stack(children: [
+                      art('Not Responding/002a_L_Robot_Body.png', 0, 0, 393, 852),
+                    ]),
+                  ),
+                ),
+                // Outline + ground line, all one red so they merge.
+                art('Not Responding/002b_L_Red_Glow.png', 0, 0, 393, 852),
               ]),
           CanvasZone(
               portrait: Rect.fromLTWH(0, 480, 393, 125),
@@ -155,7 +195,7 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
                 Positioned(
                   left: 154.5,
                   top: 702,
-                  child: RotationTransition(turns: _spin, child: _spinner()),
+                  child: _spinner(),
                 ),
               ]),
         ],
