@@ -14,6 +14,7 @@ import 'package:moni_app/custom widgets/title_header.dart';
 import 'package:moni_app/settings/screens/library_screen.dart';
 import 'package:moni_app/settings/screens/projects_screen.dart';
 import 'package:moni_app/settings/screens/reports_screen.dart';
+import 'package:moni_app/settings/screens/system_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -32,6 +33,7 @@ class SettingsScreen extends StatelessWidget {
     'Reports': ReportsScreen(),
     'Library': LibraryScreen(),
     'Projects': ProjectsScreen(),
+    'System': SystemScreen(),
   };
 
   @override
