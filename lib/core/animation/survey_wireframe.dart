@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/painters/survey_wireframe_painter.dart';
 
-/// Looping isometric wireframe drawn over the New Survey card.
 class SurveyWireframe extends StatefulWidget {
   const SurveyWireframe({super.key});
 

@@ -3,14 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'package:moni_app/app_colors.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
-import 'package:moni_app/painters/hold_reveal_painter.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/hold_overlay.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/status_icons.dart';
+import 'package:moni_app/custom widgets/stop_button.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 22: Scan   (Figma: "iPhone 14 & 15 Pro - 22")
-// ---------------------------------------------------------------------------
 class ScanScreen extends StatefulWidget {
   const ScanScreen({super.key});
 
@@ -21,7 +23,6 @@ class ScanScreen extends StatefulWidget {
 class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
   late final AnimationController _hold;
 
-  /// Pulls the full-screen red back after the hold completes.
   late final AnimationController _settle = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 1100));
 
@@ -40,7 +41,6 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
           _settle.forward(from: 0);
         }
       });
-    // Already scanning (e.g. came back to this screen): show the full bar.
     if (_scanning) {
       _hold.value = 1;
       _settle.value = 1;
@@ -65,72 +65,30 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
         box.localToGlobal(box.size.bottomRight(Offset.zero)));
   }
 
-  // The red button growing in its own pill shape while it is held, until it
-  // fills the whole screen; it pulls back once scanning has started.
-  Widget _holdReveal() {
-    return Positioned.fill(
-      child: IgnorePointer(
-        child: AnimatedBuilder(
-          animation: Listenable.merge([_hold, _settle]),
-          builder: (context, _) {
-            final back = Curves.easeInOutCubic
-                .transform(const Interval(0.3, 1).transform(_settle.value));
-            final progress = _hold.value * (1 - back);
-            if (progress <= 0) return const SizedBox.shrink();
-            final label = _settle.value > 0 ? 'Scan started' : 'Keep holding…';
-            final textOpacity =
-                ((progress - 0.35) / 0.35).clamp(0.0, 1.0).toDouble();
-            return Material(
-              type: MaterialType.transparency,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  CustomPaint(
-                    painter: HoldRevealPainter(
-                        from: _buttonRect(), progress: progress),
-                  ),
-                  Center(
-                    child: Opacity(
-                      opacity: textOpacity,
-                      child: Text(label,
-                          style: inter(26, FontWeight.w700, AppColors.white,
-                              ls: -0.02)),
-                    ),
-                  ),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final done = context.watch<ScanningCubit>().state.scanning;
     return Stack(
       children: [
-        PhoneCanvas(
+        ScreenFrame(
           gradient: AppColors.lightScreen,
           child: Stack(
             fit: StackFit.expand,
             children: [
-              CanvasZone(
+              ScreenSection(
                   portrait: Rect.fromLTWH(0, 250, 393, 300),
                   landscape: Rect.fromLTWH(0, 0, 426, 393),
                   clip: true,
                   feather: 0.06,
                   children: [
-                    art('Scan/001_L_BG_Glow.png', 0, 0, 393, 852),
+                    FigmaImage('Scan/001_L_BG_Glow.png', 0, 0, 393, 852),
                   ]),
-              CanvasZone(
+              ScreenSection(
                   portrait: Rect.fromLTWH(0, 55, 393, 290),
                   landscape: Rect.fromLTWH(426, 0, 426, 255),
                   children: [
-                    robotStatus(onlineDot: true, greenBattery: true),
-                    stopPillSmall(top: 68, onTap: () => openOnHold(context)),
-                    // Big "SCAN" word with a grey-to-red fade
+                    StatusIcons(onlineDot: true, greenBattery: true),
+                    StopButton(top: 68, onTap: () => openOnHold(context)),
                     Positioned(
                       left: 30,
                       top: 141,
@@ -156,13 +114,14 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
                       ),
                     ),
                   ]),
-              CanvasZone(
+              ScreenSection(
                   portrait: Rect.fromLTWH(0, 250, 393, 300),
                   landscape: Rect.fromLTWH(0, 0, 426, 393),
                   children: [
-                    artW('Scan/012_L_OB_House_model.png', 0, 262, 393),
+                    FigmaImage.fitWidth(
+                        'Scan/012_L_OB_House_model.png', 0, 262, 393),
                   ]),
-              CanvasZone(
+              ScreenSection(
                   portrait: Rect.fromLTWH(20, 618, 355, 105),
                   landscape: Rect.fromLTWH(461, 268, 355, 105),
                   children: [
@@ -175,12 +134,10 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
                             ? 'MONI is scanning…'
                             : 'Press & Hold to start scanning',
                         textAlign: TextAlign.center,
-                        style: inter(18, FontWeight.w600, AppColors.ink,
+                        style: interStyle(18, FontWeight.w600, AppColors.ink,
                             ls: -0.01),
                       ),
                     ),
-                    // Red "Press & Hold" button (Figma: x 29, y 662, 338 x 56).
-                    // While held, a light bar fills it; when full, scanning starts.
                     Positioned(
                       left: 29,
                       top: 662,
@@ -223,7 +180,7 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
                                     ),
                                   ),
                                   Text(done ? 'Scanning…' : 'Press & Hold',
-                                      style: inter(
+                                      style: interStyle(
                                           17, FontWeight.w600, AppColors.white,
                                           ls: -0.01)),
                                 ],
@@ -237,7 +194,7 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
             ],
           ),
         ),
-        _holdReveal(),
+        HoldOverlay(hold: _hold, settle: _settle, buttonRect: _buttonRect),
       ],
     );
   }

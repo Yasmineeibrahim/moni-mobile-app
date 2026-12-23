@@ -2,14 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Concentric rings that grow outward from [center] and fade as they go.
-///
-/// [t] runs 0..1 and repeats. [count] rings are spread evenly over one loop,
-/// so when the newest ring is born the oldest one has just faded out and the
-/// loop has no visible seam.
-///
-/// Near the outer edge each ring turns from a solid line into a dashed one,
-/// like the outermost ring in the Figma design.
 class RippleRingsPainter extends CustomPainter {
   RippleRingsPainter({
     required this.t,
@@ -35,15 +27,11 @@ class RippleRingsPainter extends CustomPainter {
   final double strokeWidth;
   final double maxOpacity;
 
-  /// Life fraction (0..1) at which a ring starts and finishes turning dashed.
   final double dashFrom;
   final double dashTo;
 
-  /// Height / width of each ring: 1 draws circles, below 1 draws flat
-  /// ellipses (rings lying on the floor).
   final double squash;
 
-  /// Whether rings turn dashed near the outer edge.
   final bool dashed;
 
   static const double _dash = 5;
@@ -57,7 +45,6 @@ class RippleRingsPainter extends CustomPainter {
       ..isAntiAlias = true;
 
     for (var i = 0; i < count; i++) {
-      // Life of this ring: 0 when born at minRadius, 1 when gone at maxRadius.
       final life = (t.value + i / count) % 1.0;
       final radius = minRadius + (maxRadius - minRadius) * life;
 

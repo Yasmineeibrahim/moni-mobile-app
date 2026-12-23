@@ -2,35 +2,22 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:moni_app/custom widgets/reveal_masks.dart';
+import 'package:moni_app/core/models/crack_image.dart';
+import 'package:moni_app/custom widgets/crack_reveal.dart';
+import 'package:moni_app/custom widgets/anim_image.dart';
+import 'package:moni_app/custom widgets/scaled_box.dart';
+import 'package:moni_app/custom widgets/grid_reveal.dart';
 
-/// Onboarding 5 illustration, built from its Figma layers and animated:
-/// both cracks form, then the inspection grid sweeps across the right face
-/// and the scan brackets lock onto the crack there. It holds, fades out and
-/// plays again, in a loop.
-///
-/// Place it where `Onboarding 5/002_L_OB_Illustration.png` was
-/// (0, 26, 393 x 826): positions below are in that image's pixels (762 wide).
 class CrackScan extends StatefulWidget {
   const CrackScan({
     super.key,
     this.duration = const Duration(milliseconds: 7000),
   });
 
-  /// One full cycle.
   final Duration duration;
 
   @override
   State<CrackScan> createState() => _CrackScanState();
-}
-
-/// A Figma layer: file, where it sits and how big it is, in the 762-wide
-/// illustration's pixels.
-class _Layer {
-  const _Layer(this.file, this.x, this.y, this.w, this.h);
-
-  final String file;
-  final double x, y, w, h;
 }
 
 class _CrackScanState extends State<CrackScan>
@@ -43,21 +30,20 @@ class _CrackScanState extends State<CrackScan>
   static const double _imageWidth = 762;
   static const String _dir = 'lib/assets/images/Onboarding 5';
 
-  static const _wall = _Layer('003_I_Wall.png', 0, 612.1, 761.3, 988.1);
-  static const _grid = _Layer('004_I_Grid.png', 301, 610, 461.3, 989.7);
+  static const _wall = CrackImage('003_I_Wall.png', 0, 612.1, 761.3, 988.1);
+  static const _grid = CrackImage('004_I_Grid.png', 301, 610, 461.3, 989.7);
   static const _crackLeft =
-      _Layer('005_I_Crack_Left_face.png', 90, 919, 187.2, 448.5);
+      CrackImage('005_I_Crack_Left_face.png', 90, 919, 187.2, 448.5);
   static const _crackRight =
-      _Layer('006_I_Crack_Right_face.png', 457, 950, 134.6, 331.5);
-  static const _glow = _Layer('007_p_Scan_glow.png', 220, 767, 563.4, 619.6);
+      CrackImage('006_I_Crack_Right_face.png', 457, 950, 134.6, 331.5);
+  static const _glow =
+      CrackImage('007_p_Scan_glow.png', 220, 767, 563.4, 619.6);
   static const _bracket =
-      _Layer('008_I_Scan_bracket.png', 331, 872, 385.3, 408.5);
+      CrackImage('008_I_Scan_bracket.png', 331, 872, 385.3, 408.5);
 
-  /// Where each crack starts, as a fraction of its layer (top-right ends).
   static const Alignment _leftStart = Alignment(0.98, -0.54);
   static const Alignment _rightStart = Alignment(0.98, -0.96);
 
-  // Timeline, as fractions of one cycle.
   static const _leftForm = Interval(0.00, 0.16, curve: Curves.easeInOutCubic);
   static const _rightForm = Interval(0.06, 0.22, curve: Curves.easeInOutCubic);
   static const _gridIn = Interval(0.22, 0.36, curve: Curves.easeInOut);
@@ -85,23 +71,10 @@ class _CrackScanState extends State<CrackScan>
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, box) {
-        final k = box.maxWidth / _imageWidth; // illustration px -> logical px
+        final k = box.maxWidth / _imageWidth;
 
-        Widget place(_Layer l, Widget child) => Positioned(
-              left: l.x * k,
-              top: l.y * k,
-              width: l.w * k,
-              height: l.h * k,
-              child: child,
-            );
-
-        Widget image(_Layer l) => Image.asset(
-              '$_dir/${l.file}',
-              fit: BoxFit.fill,
-              filterQuality: FilterQuality.high,
-            );
-
-        final wall = place(_wall, image(_wall));
+        final wall = ScaledBox(
+            rect: _wall.rect, k: k, child: AnimImage('$_dir/${_wall.file}'));
 
         return RepaintBoundary(
           child: AnimatedBuilder(
@@ -115,7 +88,6 @@ class _CrackScanState extends State<CrackScan>
               final grid = _gridIn.transform(t);
               final glow = _glowIn.transform(t) * fade;
               final bracket = _bracketIn.transform(t);
-              // Brackets breathe a little while locked on.
               final pulse = 1 + 0.015 * math.sin(t * 8 * math.pi) * bracket;
 
               return Stack(
@@ -123,48 +95,58 @@ class _CrackScanState extends State<CrackScan>
                 children: [
                   wall!,
                   if (grid > 0 && fade > 0)
-                    place(
-                      _grid,
-                      Opacity(
+                    ScaledBox(
+                      rect: _grid.rect,
+                      k: k,
+                      child: Opacity(
                         opacity: fade,
-                        child: SweepReveal(progress: grid, child: image(_grid)),
+                        child: GridReveal(
+                            progress: grid,
+                            child: AnimImage('$_dir/${_grid.file}')),
                       ),
                     ),
                   if (glow > 0.001)
-                    place(_glow, Opacity(opacity: glow, child: image(_glow))),
+                    ScaledBox(
+                        rect: _glow.rect,
+                        k: k,
+                        child: Opacity(
+                            opacity: glow,
+                            child: AnimImage('$_dir/${_glow.file}'))),
                   if (left > 0 && fade > 0)
-                    place(
-                      _crackLeft,
-                      Opacity(
+                    ScaledBox(
+                      rect: _crackLeft.rect,
+                      k: k,
+                      child: Opacity(
                         opacity: fade,
-                        child: GrowReveal(
+                        child: CrackReveal(
                           from: _leftStart,
                           progress: left,
-                          child: image(_crackLeft),
+                          child: AnimImage('$_dir/${_crackLeft.file}'),
                         ),
                       ),
                     ),
                   if (right > 0 && fade > 0)
-                    place(
-                      _crackRight,
-                      Opacity(
+                    ScaledBox(
+                      rect: _crackRight.rect,
+                      k: k,
+                      child: Opacity(
                         opacity: fade,
-                        child: GrowReveal(
+                        child: CrackReveal(
                           from: _rightStart,
                           progress: right,
-                          child: image(_crackRight),
+                          child: AnimImage('$_dir/${_crackRight.file}'),
                         ),
                       ),
                     ),
                   if (bracket > 0.001 && fade > 0)
-                    place(
-                      _bracket,
-                      Opacity(
+                    ScaledBox(
+                      rect: _bracket.rect,
+                      k: k,
+                      child: Opacity(
                         opacity: (bracket * 1.6).clamp(0.0, 1.0) * fade,
                         child: Transform.scale(
-                          // Starts wide and closes in on the crack.
                           scale: (1.35 - 0.35 * bracket) * pulse,
-                          child: image(_bracket),
+                          child: AnimImage('$_dir/${_bracket.file}'),
                         ),
                       ),
                     ),

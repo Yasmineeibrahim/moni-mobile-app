@@ -2,17 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/painters/heatmap_room_painter.dart';
 
-/// The onboarding 3 heatmap: heat that wanders around the room in a seamless
-/// loop, with the room's tile grid glowing softly on top.
-///
-/// Place it exactly over `Onboarding 3/002_L_OB_Illustration.png`.
 class MovingHeatmap extends StatefulWidget {
   const MovingHeatmap({
     super.key,
     this.duration = const Duration(seconds: 12),
   });
 
-  /// Time for the heat to go once around the room.
   final Duration duration;
 
   static const String gridMaskAsset =

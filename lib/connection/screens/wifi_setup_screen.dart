@@ -3,15 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
+import 'package:moni_app/connection/screens/connecting_screen.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/core/animation/wifi_spin_3d.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
-import 'package:moni_app/connection/screens/connecting_screen.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/core/utils/red_title.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/wifi_divider.dart';
+import 'package:moni_app/custom widgets/wifi_row.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/status_icons.dart';
+import 'package:moni_app/custom widgets/stop_button.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 12: Wi-Fi Setup   (Figma: "iPhone 14 & 15 Pro - 12")
-// ---------------------------------------------------------------------------
 class WifiSetupScreen extends StatefulWidget {
   const WifiSetupScreen({super.key});
 
@@ -35,50 +42,10 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
         .pushReplacement(fadeRoute(const ConnectingScreen(joiningWifi: true)));
   }
 
-  Widget _networkRow(int i, int selectedIndex) {
-    final selected = i == selectedIndex;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: () => context.read<ConnectionCubit>().selectNetwork(i),
-      child: SizedBox(
-        height: 66,
-        child: Padding(
-          padding: const EdgeInsets.only(left: 20, right: 18),
-          child: Row(
-            children: [
-              Icon(Icons.wifi,
-                  size: 24,
-                  color: selected ? AppColors.redBright : AppColors.ink),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Text(ConnectionCubit.networks[i],
-                    style:
-                        inter(20, FontWeight.w700, AppColors.ink, ls: -0.01)),
-              ),
-              const SizedBox(width: 14),
-              const Icon(Icons.lock_outline, size: 20, color: AppColors.step),
-              const SizedBox(width: 14),
-              selected
-                  ? const Icon(Icons.check,
-                      size: 22, color: AppColors.redBright)
-                  : const Icon(Icons.chevron_right,
-                      size: 22, color: AppColors.step),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _divider() => Padding(
-        padding: const EdgeInsets.only(left: 58, right: 18),
-        child: Container(height: 1, color: AppColors.line),
-      );
-
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ConnectionCubit>().state;
-    return PhoneCanvas(
+    return ScreenFrame(
       keepAboveKeyboard: (portrait: 715, landscape: 290),
       gradient: const LinearGradient(
         begin: Alignment.topCenter,
@@ -89,13 +56,14 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 50, 393, 380),
               landscape: Rect.fromLTWH(0, 0, 426, 393),
               clip: true,
               feather: 0.05,
               children: [
-                art('Wi-Fi Setup/001_L_BG_Wi-Fi_glow.png', 0, 0, 393, 852),
+                FigmaImage(
+                    'Wi-Fi Setup/001_L_BG_Wi-Fi_glow.png', 0, 0, 393, 852),
                 const Positioned.fill(
                   child: RippleRings(
                     center: Offset(291.7, 378),
@@ -116,11 +84,12 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                   width: 226,
                   height: 235.3,
                   child: WifiSpin3D(
-                    asset: 'lib/assets/images/Wi-Fi Setup/016_L_OB_Wi-Fi_icon.png',
+                    asset:
+                        'lib/assets/images/Wi-Fi Setup/016_L_OB_Wi-Fi_icon.png',
                     axis: 0.545,
                   ),
                 ),
-                robotStatus(
+                StatusIcons(
                     left: 29,
                     top: 66,
                     gap: 16,
@@ -129,17 +98,17 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                     batterySize: 26,
                     wifiOff: true,
                     alertDot: true),
-                stopPillSmall(),
+                StopButton(),
                 Positioned(
                   left: 29,
                   top: 136,
                   child: Text.rich(
-                    richLines(
+                    redTitle(
                       const [
-                        [Seg('Wi-Fi')],
-                        [Seg('Setup', red: true)],
+                        [TitlePart('Wi-Fi')],
+                        [TitlePart('Setup', red: true)],
                       ],
-                      inter(52, FontWeight.w700, AppColors.ink,
+                      interStyle(52, FontWeight.w700, AppColors.ink,
                           line: 54, ls: -0.03),
                     ),
                     softWrap: false,
@@ -151,16 +120,15 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                   child: Text(
                     'Connect MONI to\nyour network',
                     softWrap: false,
-                    style: inter(18, FontWeight.w400, AppColors.body,
+                    style: interStyle(18, FontWeight.w400, AppColors.body,
                         line: 24, ls: -0.005),
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(18, 423, 357, 400),
               landscape: Rect.fromLTWH(426, 0, 426, 393),
               children: [
-                // Network list (Figma: x 26, y 431, 338 wide)
                 Positioned(
                   left: 26,
                   top: 431,
@@ -184,14 +152,19 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                         for (var i = 0;
                             i < ConnectionCubit.networks.length;
                             i++) ...[
-                          if (i > 0) _divider(),
-                          _networkRow(i, state.selectedNetwork),
+                          if (i > 0) const WifiDivider(),
+                          WifiRow(
+                            name: ConnectionCubit.networks[i],
+                            selected: i == state.selectedNetwork,
+                            onTap: () => context
+                                .read<ConnectionCubit>()
+                                .selectNetwork(i),
+                          ),
                         ],
                       ],
                     ),
                   ),
                 ),
-                // Password field (Figma: x 26, y 649, 338 x 60)
                 Positioned(
                   left: 26,
                   top: 649,
@@ -219,14 +192,15 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                           child: TextField(
                             controller: _password,
                             obscureText: state.hidePassword,
-                            style: inter(17, FontWeight.w400, AppColors.ink),
+                            style:
+                                interStyle(17, FontWeight.w400, AppColors.ink),
                             cursorColor: AppColors.red,
                             decoration: InputDecoration(
                               isCollapsed: true,
                               border: InputBorder.none,
                               hintText: 'Password',
-                              hintStyle:
-                                  inter(17, FontWeight.w400, AppColors.hint),
+                              hintStyle: interStyle(
+                                  17, FontWeight.w400, AppColors.hint),
                             ),
                             onSubmitted: (_) => _join(),
                           ),
@@ -251,7 +225,7 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                 Positioned(
                   left: 29,
                   top: 756,
-                  child: PrimaryButton(label: 'Join', onTap: _join),
+                  child: RedButton(label: 'Join', onTap: _join),
                 ),
               ]),
         ],

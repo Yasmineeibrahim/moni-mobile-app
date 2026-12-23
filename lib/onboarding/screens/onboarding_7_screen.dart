@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/screens/connect_screen.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/onboarding/screens/onboarding_1_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_2_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_3_screen.dart';
@@ -12,8 +14,6 @@ import 'package:moni_app/onboarding/screens/onboarding_4_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_5_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_6_screen.dart';
 
-/// The onboarding pager: swipes through onboarding 1 to 6 and adds the
-/// Skip button, the dots and the Next button on top.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -56,10 +56,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return PhoneCanvas(
+    return ScreenFrame(
       child: Stack(
         children: [
-          // Allow swiping with a mouse too (needed when testing in Chrome)
           ScrollConfiguration(
             behavior: ScrollConfiguration.of(context).copyWith(
               dragDevices: {
@@ -74,12 +73,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               children: _slides,
             ),
           ),
-
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(319, 72, 70, 44),
               landscape: Rect.fromLTWH(772, 8, 70, 44),
               children: [
-                // Skip (Figma: x 331, y 84, Inter Medium 16)
                 Positioned(
                   left: 331 - 12,
                   top: 84 - 12,
@@ -89,19 +86,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(12),
                       child: Text('Skip',
-                          style: inter(16, FontWeight.w500, AppColors.ink)),
+                          style:
+                              interStyle(16, FontWeight.w500, AppColors.ink)),
                     ),
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(25, 766, 140, 32),
               landscape: Rect.fromLTWH(451, 341, 140, 32),
               children: [
-                // Pagination (Figma: x 32, y 778, 6 dots of 8px, 22px apart)
-                // Each dot is tappable: tap a dot to jump to that screen.
-                // The padding makes the tap area bigger without moving the
-                // dots (7 + 8 + 7 = 22px between dot centres, as in Figma).
                 Positioned(
                   left: 32 - 7,
                   top: 778 - 12,
@@ -129,11 +123,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(293, 758, 72, 62),
               landscape: Rect.fromLTWH(762, 320, 72, 62),
               children: [
-                // Next button (Figma: x 293, y 758, 72 x 52, radius 24)
                 Positioned(
                   left: 293,
                   top: 758,

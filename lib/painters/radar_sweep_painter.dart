@@ -4,14 +4,9 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 
-/// The moving part of the Connecting radar: a sweep that turns around the
-/// disc, a bright beam with a pinging target at its tip, and blips that
-/// light up as the beam passes them. Drawn in the 1164 px frame of the
-/// radar artwork and scaled to the widget size.
 class RadarSweepPainter extends CustomPainter {
   RadarSweepPainter(this.t) : super(repaint: t);
 
-  /// 0..1, one full turn.
   final Animation<double> t;
 
   static const double _frame = 1164;

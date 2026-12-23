@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 
-const Color _red = AppColors.connectRed;
-
 class TagPainter extends CustomPainter {
   final double beam;
   final double labelGlow;
@@ -68,7 +66,10 @@ class TagPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
-          colors: [_red.withValues(alpha: 0.38), _red.withValues(alpha: 0.10)],
+          colors: [
+            AppColors.connectRed.withValues(alpha: 0.38),
+            AppColors.connectRed.withValues(alpha: 0.10)
+          ],
         ).createShader(Rect.fromPoints(beamFrom, beamTo))
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
     );
@@ -84,9 +85,9 @@ class TagPainter extends CustomPainter {
             begin: Alignment.bottomLeft,
             end: Alignment.topRight,
             colors: [
-              _red.withValues(alpha: 0),
-              _red.withValues(alpha: 0.45 * fade),
-              _red.withValues(alpha: 0),
+              AppColors.connectRed.withValues(alpha: 0),
+              AppColors.connectRed.withValues(alpha: 0.45 * fade),
+              AppColors.connectRed.withValues(alpha: 0),
             ],
             stops: [
               (p - band).clamp(0.0, 1.0),
@@ -109,7 +110,7 @@ class TagPainter extends CustomPainter {
     canvas.drawRRect(
       card.inflate(1),
       Paint()
-        ..color = _red.withValues(alpha: 0.4 + 0.35 * labelGlow)
+        ..color = AppColors.connectRed.withValues(alpha: 0.4 + 0.35 * labelGlow)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, 6 + 4 * labelGlow),
     );
     canvas.drawRRect(card, Paint()..color = labelFill);
@@ -152,8 +153,8 @@ class TagPainter extends CustomPainter {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              _red.withValues(alpha: 0),
-              _red.withValues(alpha: 0.28 * opacity),
+              AppColors.connectRed.withValues(alpha: 0),
+              AppColors.connectRed.withValues(alpha: 0.28 * opacity),
             ],
           ).createShader(Rect.fromLTRB(0, y - 12, labelSize.width, y)),
       );
@@ -162,7 +163,7 @@ class TagPainter extends CustomPainter {
         Offset(-3, y),
         Offset(labelSize.width + 3, y),
         Paint()
-          ..color = _red.withValues(alpha: 0.7 * opacity)
+          ..color = AppColors.connectRed.withValues(alpha: 0.7 * opacity)
           ..strokeWidth = 5
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
       );

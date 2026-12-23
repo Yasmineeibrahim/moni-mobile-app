@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
-import 'package:moni_app/core/animation/robot_id_tag_state.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
+import 'package:moni_app/core/models/tag_values.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/painters/tag_painter.dart';
 
 class RobotIdTag extends StatefulWidget {
@@ -45,12 +45,12 @@ class _RobotIdTagState extends State<RobotIdTag> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
-    final style = inter(20, FontWeight.w600, Colors.black);
+    final style = interStyle(20, FontWeight.w600, Colors.black);
     return RepaintBoundary(
       child: AnimatedBuilder(
         animation: _ticks,
         builder: (context, _) {
-          final state = RobotIdTagState(
+          final state = TagValues(
             intro: _intro.value,
             loop: _loop.value,
             looping: _intro.isCompleted,

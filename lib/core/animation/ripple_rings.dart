@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/painters/ripple_rings_painter.dart';
 
-/// Rings that keep expanding outward from [center] in a seamless loop.
-///
-/// Fills its parent; [center] and the radii are in the parent's coordinates.
 class RippleRings extends StatefulWidget {
   const RippleRings({
     super.key,
@@ -26,16 +23,12 @@ class RippleRings extends StatefulWidget {
   final Color color;
   final int count;
 
-  /// Opacity of a ring at its brightest (it fades as it grows).
   final double maxOpacity;
 
-  /// Time for one ring to travel from [minRadius] to [maxRadius].
   final Duration duration;
 
-  /// Height / width of each ring; below 1 gives flat floor ellipses.
   final double squash;
 
-  /// Whether rings turn dashed near the outer edge.
   final bool dashed;
 
   final double strokeWidth;

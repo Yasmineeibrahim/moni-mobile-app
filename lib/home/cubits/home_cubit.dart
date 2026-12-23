@@ -1,22 +1,7 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-// ---------------------------------------------------------------------------
-// State
-// ---------------------------------------------------------------------------
-@immutable
-class HomeState {
-  /// Sleep (power saving) mode.
-  final bool sleep;
+import 'package:moni_app/home/cubits/home_state.dart';
 
-  const HomeState({this.sleep = false});
-
-  HomeState copyWith({bool? sleep}) => HomeState(sleep: sleep ?? this.sleep);
-}
-
-// ---------------------------------------------------------------------------
-// Cubit
-// ---------------------------------------------------------------------------
 class HomeCubit extends Cubit<HomeState> {
   HomeCubit() : super(const HomeState());
 

@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/painters/radar_sweep_painter.dart';
 
-/// The Connecting radar: the still disc, rings and blips, with the sweep
-/// turning around it once every 2.4 seconds. Fills its square parent.
 class RadarSweep extends StatefulWidget {
   const RadarSweep({super.key});
 

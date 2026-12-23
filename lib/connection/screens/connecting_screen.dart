@@ -3,20 +3,22 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
+import 'package:moni_app/connection/cubits/robot_connection_state.dart';
+import 'package:moni_app/connection/cubits/robot_connection_status.dart';
 import 'package:moni_app/connection/screens/connected_screen.dart';
 import 'package:moni_app/connection/screens/not_responding_screen.dart';
 import 'package:moni_app/core/animation/radar_sweep.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/core/utils/red_title.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 9: Connecting to MONI...   (Figma: "iPhone 14 & 15 Pro - 9")
-// ---------------------------------------------------------------------------
 class ConnectingScreen extends StatefulWidget {
   const ConnectingScreen({super.key, this.joiningWifi = false});
 
-  /// true after "Join" on Wi-Fi Setup: show the same loading screen while
-  /// MONI joins the network, then go back to the Connect Your Robot screen.
   final bool joiningWifi;
 
   @override
@@ -63,7 +65,7 @@ class _ConnectingScreenState extends State<ConnectingScreen>
               .pushReplacement(fadeRoute(const NotRespondingScreen()));
         }
       },
-      child: PhoneCanvas(
+      child: ScreenFrame(
         gradient: const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -73,15 +75,14 @@ class _ConnectingScreenState extends State<ConnectingScreen>
         child: Stack(
           fit: StackFit.expand,
           children: [
-            CanvasZone(
+            ScreenSection(
                 portrait: Rect.fromLTWH(0, 150, 393, 420),
                 landscape: Rect.fromLTWH(0, 0, 426, 393),
                 clip: true,
                 feather: 0.06,
                 children: [
-                  art('Connecting/001_L_BG_Radar_glow.png', 0, 0, 388.2, 852),
-                  // Radar disc (300 px) centred at x 197, y 347, with the
-                  // sweep turning around it.
+                  FigmaImage(
+                      'Connecting/001_L_BG_Radar_glow.png', 0, 0, 388.2, 852),
                   const Positioned(
                     left: 3,
                     top: 167,
@@ -90,7 +91,7 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                     child: RadarSweep(),
                   ),
                 ]),
-            CanvasZone(
+            ScreenSection(
                 portrait: Rect.fromLTWH(0, 558, 393, 125),
                 landscape: Rect.fromLTWH(430, 80, 393, 125),
                 children: [
@@ -102,19 +103,20 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text.rich(
-                          richLines(
+                          redTitle(
                             [
                               [
-                                Seg(widget.joiningWifi
+                                TitlePart(widget.joiningWifi
                                     ? 'Joining'
                                     : 'Connecting to')
                               ],
                               [
-                                Seg(widget.joiningWifi ? 'Wi-Fi…' : 'MONI…',
+                                TitlePart(
+                                    widget.joiningWifi ? 'Wi-Fi…' : 'MONI…',
                                     red: true)
                               ],
                             ],
-                            inter(40, FontWeight.w700, AppColors.ink,
+                            interStyle(40, FontWeight.w700, AppColors.ink,
                                 line: 42, ls: -0.02),
                           ),
                           textAlign: TextAlign.center,
@@ -126,18 +128,18 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                               ? 'Connecting MONI to your network…'
                               : 'Scanning surroundings…',
                           textAlign: TextAlign.center,
-                          style: inter(19, FontWeight.w400, AppColors.muted,
+                          style: interStyle(
+                              19, FontWeight.w400, AppColors.muted,
                               line: 24, ls: -0.005),
                         ),
                       ],
                     ),
                   ),
                 ]),
-            CanvasZone(
+            ScreenSection(
                 portrait: Rect.fromLTWH(35, 708, 345, 34),
                 landscape: Rect.fromLTWH(455, 225, 345, 34),
                 children: [
-                  // Progress bar (Figma: x 39, y 718, track 250 x 12)
                   Positioned(
                     left: 39,
                     top: 718,
@@ -180,14 +182,14 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                               ),
                             ),
                             const SizedBox(width: 16),
-                            // Wide enough for "100%" and never allowed to wrap.
                             SizedBox(
                               width: 70,
                               child: Text(
                                 '${(t * 100).round()}%',
                                 maxLines: 1,
                                 softWrap: false,
-                                style: inter(22, FontWeight.w700, AppColors.ink,
+                                style: interStyle(
+                                    22, FontWeight.w700, AppColors.ink,
                                     ls: -0.01),
                               ),
                             ),

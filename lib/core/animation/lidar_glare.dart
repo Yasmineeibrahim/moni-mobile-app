@@ -2,11 +2,10 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'package:moni_app/core/models/rim_masks.dart';
+import 'package:moni_app/custom widgets/anim_image.dart';
 import 'package:moni_app/painters/lidar_rim_painter.dart';
 
-/// The Connected illustration: the red glow behind the LiDAR dome gently
-/// grows and shrinks, and the dome's two rims glare. Fills the 393 x 852
-/// design.
 class LidarGlare extends StatefulWidget {
   const LidarGlare({super.key});
 
@@ -62,19 +61,13 @@ class _LidarGlareState extends State<LidarGlare>
     super.dispose();
   }
 
-  LidarRimMasks? get _masks {
+  RimMasks? get _masks {
     final top = _infos[0]?.image;
     final lower = _infos[1]?.image;
     final halo = _infos[2]?.image;
     if (top == null || lower == null || halo == null) return null;
-    return LidarRimMasks(top: top, lower: lower, halo: halo);
+    return RimMasks(top: top, lower: lower, halo: halo);
   }
-
-  Widget _image(String file) => Image.asset(
-        'lib/assets/images/Connected/$file',
-        fit: BoxFit.fill,
-        filterQuality: FilterQuality.high,
-      );
 
   @override
   Widget build(BuildContext context) {
@@ -95,9 +88,11 @@ class _LidarGlareState extends State<LidarGlare>
                 ),
               );
             },
-            child: _image('001_L_BG_Dome_glow.png'),
+            child: const AnimImage(
+                'lib/assets/images/Connected/001_L_BG_Dome_glow.png'),
           ),
-          _image('002_L_OB_Illustration.png'),
+          const AnimImage(
+              'lib/assets/images/Connected/002_L_OB_Illustration.png'),
           CustomPaint(painter: LidarRimPainter(_c, _masks)),
         ],
       ),

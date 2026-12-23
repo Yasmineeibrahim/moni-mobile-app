@@ -2,14 +2,14 @@ import 'dart:math';
 
 import 'package:flutter/animation.dart';
 
-class RobotIdTagState {
+class TagValues {
   static const String decodeChars = '0123456789ABCDEFHKMNPRSTUVWXYZ';
 
   final double intro;
   final double loop;
   final bool looping;
 
-  const RobotIdTagState({this.intro = 0, this.loop = 0, this.looping = false});
+  const TagValues({this.intro = 0, this.loop = 0, this.looping = false});
 
   static double phase(double t, double start, double end,
           [Curve curve = Curves.easeInOut]) =>

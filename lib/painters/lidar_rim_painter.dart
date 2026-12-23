@@ -4,40 +4,20 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/core/models/rim_ellipse.dart';
+import 'package:moni_app/core/models/rim_masks.dart';
 
-/// The rim masks traced from the Connected illustration (white pictures
-/// whose transparency is the shape).
-class LidarRimMasks {
-  const LidarRimMasks({
-    required this.top,
-    required this.lower,
-    required this.halo,
-  });
-
-  final ui.Image top;
-  final ui.Image lower;
-  final ui.Image halo;
-}
-
-/// Glaring light on the two rims of the LiDAR dome (Connected screen).
-///
-/// Each rim pulses brighter and dimmer and a bright glint runs around it.
-/// Everything is drawn by tinting the rim masks, so the light always sits
-/// exactly on the rims of the artwork. Drawn in the 739 px wide frame of
-/// the illustration and scaled to the widget width.
 class LidarRimPainter extends CustomPainter {
   LidarRimPainter(this.t, this.masks) : super(repaint: t);
 
-  /// 0..1, repeating.
   final Animation<double> t;
-  final LidarRimMasks? masks;
+  final RimMasks? masks;
 
   static const double _frame = 739;
 
-  /// Where the cropped masks sit in the illustration.
   static const Rect _maskBox = Rect.fromLTWH(90, 593, 586, 276);
-  static const _top = _Rim(Offset(393, 671), 160, 26, 2.9);
-  static const _lower = _Rim(Offset(382.7, 779.2), 244.1, 36.3, 3.4);
+  static const _top = RimEllipse(Offset(393, 671), 160, 26, 2.9);
+  static const _lower = RimEllipse(Offset(382.7, 779.2), 244.1, 36.3, 3.4);
   static const Color _hot = Color(0xFFFFE3E5);
 
   static const int _glintLayers = 16;
@@ -65,8 +45,8 @@ class LidarRimPainter extends CustomPainter {
     canvas.restore();
   }
 
-  void _paintRim(
-      Canvas canvas, ui.Image mask, _Rim rim, double pulse, double glint) {
+  void _paintRim(Canvas canvas, ui.Image mask, RimEllipse rim, double pulse,
+      double glint) {
     _tint(
       canvas,
       mask,
@@ -82,8 +62,7 @@ class LidarRimPainter extends CustomPainter {
     }
   }
 
-  /// A slice of the rim around the ellipse angle [at], [halfWidth] each way.
-  Path _wedge(_Rim rim, double at, double halfWidth) {
+  Path _wedge(RimEllipse rim, double at, double halfWidth) {
     final tilt = rim.tiltDeg * math.pi / 180;
     final path = Path()..moveTo(rim.centre.dx, rim.centre.dy);
     const steps = 12;
@@ -112,13 +91,4 @@ class LidarRimPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(LidarRimPainter old) => old.t != t || old.masks != masks;
-}
-
-class _Rim {
-  const _Rim(this.centre, this.rx, this.ry, this.tiltDeg);
-
-  final Offset centre;
-  final double rx;
-  final double ry;
-  final double tiltDeg;
 }

@@ -2,12 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// A 3D floor plan turning on a turntable, with red capture zones that glide
-/// between rooms and sometimes spread over the whole floor.
-///
-/// [t] runs 0..1 over [period]: the model turns [turns] times and the zones
-/// run through their states [zoneCycles] times in that span, so the loop is
-/// seamless.
+import 'package:moni_app/core/models/room_box.dart';
+
 class RoomModelPainter extends CustomPainter {
   RoomModelPainter(this.t) : super(repaint: t);
 
@@ -26,7 +22,7 @@ class RoomModelPainter extends CustomPainter {
   static const _zoneTint = Color(0xFFFF8E95);
   static const _zoneLine = Color(0xFFE8141B);
 
-  static final List<_Box> _boxes = _buildWalls();
+  static final List<RoomBox> _boxes = _buildWalls();
 
   static const List<(Rect, Rect, double)> _states = [
     (Rect.fromLTRB(0, 4.5, 4, 9), Rect.fromLTRB(7.5, 0, 12, 3), 1),
@@ -36,20 +32,33 @@ class RoomModelPainter extends CustomPainter {
     (Rect.fromLTRB(4, 4.5, 7.5, 9), Rect.fromLTRB(10, 3, 12, 6), 1),
   ];
 
-  static List<_Box> _buildWalls() {
+  static List<RoomBox> _buildWalls() {
     final segs = <(double, double, double, double)>[
-      (0, 0, 12, 0), (0, 9, 12, 9), (0, 0, 0, 9), (12, 0, 12, 9),
-      (0, 4.5, 1.6, 4.5), (2.5, 4.5, 7.5, 4.5),
-      (4, 0, 4, 2.8), (4, 3.6, 4, 4.5), (4, 4.5, 4, 6.2), (4, 7, 4, 9),
-      (7.5, 0, 7.5, 1.8), (7.5, 2.6, 7.5, 5), (7.5, 5.8, 7.5, 9),
-      (4, 6.5, 5.2, 6.5), (6, 6.5, 7.5, 6.5),
-      (7.5, 3, 9, 3), (9.8, 3, 12, 3),
-      (7.5, 6, 8.5, 6), (9.3, 6, 12, 6),
-      (10, 3, 10, 4), (10, 4.8, 10, 6),
+      (0, 0, 12, 0),
+      (0, 9, 12, 9),
+      (0, 0, 0, 9),
+      (12, 0, 12, 9),
+      (0, 4.5, 1.6, 4.5),
+      (2.5, 4.5, 7.5, 4.5),
+      (4, 0, 4, 2.8),
+      (4, 3.6, 4, 4.5),
+      (4, 4.5, 4, 6.2),
+      (4, 7, 4, 9),
+      (7.5, 0, 7.5, 1.8),
+      (7.5, 2.6, 7.5, 5),
+      (7.5, 5.8, 7.5, 9),
+      (4, 6.5, 5.2, 6.5),
+      (6, 6.5, 7.5, 6.5),
+      (7.5, 3, 9, 3),
+      (9.8, 3, 12, 3),
+      (7.5, 6, 8.5, 6),
+      (9.3, 6, 12, 6),
+      (10, 3, 10, 4),
+      (10, 4.8, 10, 6),
     ];
     const half = _wall / 2;
     const maxLen = 1.5;
-    final boxes = <_Box>[];
+    final boxes = <RoomBox>[];
     for (final (x0, z0, x1, z1) in segs) {
       final horizontal = z0 == z1;
       final a = horizontal ? x0 : z0;
@@ -59,9 +68,9 @@ class RoomModelPainter extends CustomPainter {
         final s = a + (b - a) * i / n;
         final e = a + (b - a) * (i + 1) / n;
         boxes.add(horizontal
-            ? _Box(s - (i == 0 ? half : 0), z0 - half,
+            ? RoomBox(s - (i == 0 ? half : 0), z0 - half,
                 e + (i == n - 1 ? half : 0), z0 + half, 0, _h)
-            : _Box(x0 - half, s - (i == 0 ? half : 0), x0 + half,
+            : RoomBox(x0 - half, s - (i == 0 ? half : 0), x0 + half,
                 e + (i == n - 1 ? half : 0), 0, _h));
       }
     }
@@ -112,10 +121,13 @@ class RoomModelPainter extends CustomPainter {
     final light = [-0.45, 0.8, 0.4];
     final ll = math.sqrt(light.fold(0.0, (s, e) => s + e * e));
     Color shadeFor(double nx, double ny, double nz) {
-      final (vx, vy, vd) = (nx * cy - nz * sy, ny * ce - (nx * sy + nz * cy) * se,
-          ny * se + (nx * sy + nz * cy) * ce);
-      final lam = math.max(0.0,
-          (vx * light[0] + vy * light[1] + vd * light[2]) / ll);
+      final (vx, vy, vd) = (
+        nx * cy - nz * sy,
+        ny * ce - (nx * sy + nz * cy) * se,
+        ny * se + (nx * sy + nz * cy) * ce
+      );
+      final lam =
+          math.max(0.0, (vx * light[0] + vy * light[1] + vd * light[2]) / ll);
       return Color.lerp(_shade, _light, 0.35 + 0.65 * lam)!;
     }
 
@@ -124,8 +136,10 @@ class RoomModelPainter extends CustomPainter {
 
     final shadow = Path()
       ..addPolygon([
-        p(-0.3, -_slab, -0.3), p(_w + 0.3, -_slab, -0.3),
-        p(_w + 0.3, -_slab, _d + 0.3), p(-0.3, -_slab, _d + 0.3),
+        p(-0.3, -_slab, -0.3),
+        p(_w + 0.3, -_slab, -0.3),
+        p(_w + 0.3, -_slab, _d + 0.3),
+        p(-0.3, -_slab, _d + 0.3),
       ], true);
     canvas.drawPath(
         shadow.shift(Offset(0, 10 * scale / 22)),
@@ -141,7 +155,8 @@ class RoomModelPainter extends CustomPainter {
             ..isAntiAlias = true);
     }
 
-    final slabSides = <(List<(double, double, double)>, double, double, double)>[
+    final slabSides =
+        <(List<(double, double, double)>, double, double, double)>[
       ([(0, -_slab, _d), (_w, -_slab, _d), (_w, 0, _d), (0, 0, _d)], 0, 0, 1),
       ([(0, -_slab, 0), (_w, -_slab, 0), (_w, 0, 0), (0, 0, 0)], 0, 0, -1),
       ([(_w, -_slab, 0), (_w, -_slab, _d), (_w, 0, _d), (_w, 0, 0)], 1, 0, 0),
@@ -156,14 +171,16 @@ class RoomModelPainter extends CustomPainter {
       if (a <= 0.01) continue;
       final path = Path()
         ..addPolygon([
-          p(r.left, 0, r.top), p(r.right, 0, r.top),
-          p(r.right, 0, r.bottom), p(r.left, 0, r.bottom),
+          p(r.left, 0, r.top),
+          p(r.right, 0, r.top),
+          p(r.right, 0, r.bottom),
+          p(r.left, 0, r.bottom),
         ], true);
       canvas.drawPath(
           path,
           Paint()
-            ..color = const Color(0xFFFF4D57)
-                .withValues(alpha: 0.3 * a * breathe));
+            ..color =
+                const Color(0xFFFF4D57).withValues(alpha: 0.3 * a * breathe));
     }
 
     final faces = <(double, Path, Color)>[];
@@ -171,8 +188,7 @@ class RoomModelPainter extends CustomPainter {
       final cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2;
       var tint = 0.0;
       for (final (r, a) in zones) {
-        final inside = math.min(
-            math.min(cx - r.left, r.right - cx),
+        final inside = math.min(math.min(cx - r.left, r.right - cx),
             math.min(cz - r.top, r.bottom - cz));
         tint = math.max(tint, _smooth((inside + 0.25) / 0.5) * a);
       }
@@ -200,8 +216,10 @@ class RoomModelPainter extends CustomPainter {
       if (a <= 0.01) continue;
       final ring = Path()
         ..addPolygon([
-          p(r.left, _h, r.top), p(r.right, _h, r.top),
-          p(r.right, _h, r.bottom), p(r.left, _h, r.bottom),
+          p(r.left, _h, r.top),
+          p(r.right, _h, r.top),
+          p(r.right, _h, r.bottom),
+          p(r.left, _h, r.bottom),
         ], true);
       canvas.drawPath(
           ring,
@@ -222,23 +240,4 @@ class RoomModelPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RoomModelPainter old) => old.t != t;
-}
-
-class _Face {
-  const _Face(this.pts, this.nx, this.ny, this.nz);
-  final List<(double, double, double)> pts;
-  final double nx, ny, nz;
-}
-
-class _Box {
-  const _Box(this.x0, this.z0, this.x1, this.z1, this.y0, this.y1);
-  final double x0, z0, x1, z1, y0, y1;
-
-  List<_Face> faces() => [
-        _Face([(x0, y1, z0), (x1, y1, z0), (x1, y1, z1), (x0, y1, z1)], 0, 1, 0),
-        _Face([(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], 0, 0, 1),
-        _Face([(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0)], 0, 0, -1),
-        _Face([(x1, y0, z0), (x1, y0, z1), (x1, y1, z1), (x1, y1, z0)], 1, 0, 0),
-        _Face([(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], -1, 0, 0),
-      ];
 }

@@ -2,18 +2,22 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/title_header.dart';
+import 'package:moni_app/custom widgets/white_button.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 14: On Hold   (Figma: "iPhone 14 & 15 Pro - 14")
-// ---------------------------------------------------------------------------
 class OnHoldScreen extends StatelessWidget {
   const OnHoldScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PhoneCanvas(
+    return ScreenFrame(
       gradient: const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -23,14 +27,15 @@ class OnHoldScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 200, 393, 390),
               landscape: Rect.fromLTWH(0, 0, 426, 393),
               clip: true,
               feather: 0.06,
               children: [
-                art('On Hold/001_L_BG_Circle.png', 140, 120, 253, 600),
-                art('On Hold/002_L_OB_Illustration.png', 16, 226, 372, 346),
+                FigmaImage('On Hold/001_L_BG_Circle.png', 140, 120, 253, 600),
+                FigmaImage(
+                    'On Hold/002_L_OB_Illustration.png', 16, 226, 372, 346),
                 const Positioned.fill(
                   child: RippleRings(
                     center: Offset(214, 456),
@@ -45,25 +50,26 @@ class OnHoldScreen extends StatelessWidget {
                     duration: Duration(seconds: 4),
                   ),
                 ),
-                art('On Hold/037_p_Pin.png', 148.67, 292.67, 131.67, 162.67),
+                FigmaImage(
+                    'On Hold/037_p_Pin.png', 148.67, 292.67, 131.67, 162.67),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 55, 393, 170),
               landscape: Rect.fromLTWH(426, 4, 393, 170),
               children: [
-                ...screenHeader(
-                    context,
-                    const [Seg('On '), Seg('Hold', red: true)],
-                    'MONI lost its position.'),
+                TitleHeader(title: const [
+                  TitlePart('On '),
+                  TitlePart('Hold', red: true)
+                ], subtitle: 'MONI lost its position.'),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 592, 355, 138),
               landscape: Rect.fromLTWH(445, 176, 355, 138),
               children: [
                 Positioned(
                   left: 29,
                   top: 598,
-                  child: PrimaryButton(
+                  child: RedButton(
                     label: 'Carry On',
                     onTap: () => goHome(context),
                   ),
@@ -71,18 +77,18 @@ class OnHoldScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 668,
-                  child: SecondaryButton(
+                  child: WhiteButton(
                     label: 'Drive It Myself',
                     icon: Icons.sports_esports_outlined,
                     onTap: () => goTab(context, 1),
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 738, 355, 85),
               landscape: Rect.fromLTWH(445, 306, 355, 85),
               children: [
-                bottomNavBar(context, 0),
+                const BottomNavBar(active: 0),
               ]),
         ],
       ),

@@ -2,11 +2,6 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// The Wi-Fi symbol turning around its upright axis like a solid 3D object.
-///
-/// The image is stacked in thin slices front to back, so when it turns the
-/// slices spread apart and give it thickness instead of looking like a flat
-/// card. Inner slices are darker, like the sides of the object.
 class WifiSpin3D extends StatefulWidget {
   const WifiSpin3D({
     super.key,
@@ -19,10 +14,8 @@ class WifiSpin3D extends StatefulWidget {
 
   final String asset;
 
-  /// Horizontal position of the turning axis, as a fraction of the width.
   final double axis;
 
-  /// Thickness of the object, in logical pixels.
   final double depth;
   final int slices;
   final Duration duration;

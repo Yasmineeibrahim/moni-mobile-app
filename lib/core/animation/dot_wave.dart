@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/painters/dot_wave_painter.dart';
 
-/// Animated dot wave: two wings of red dots that ripple outward from the
-/// robot in a seamless 5-second loop. Fills its parent (393 x 852 design).
 class DotWave extends StatefulWidget {
   const DotWave({
     super.key,

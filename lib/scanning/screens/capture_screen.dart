@@ -4,15 +4,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/core/animation/rotating_room.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/white_option.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/title_header.dart';
+import 'package:moni_app/custom widgets/red_option.dart';
+import 'package:moni_app/scanning/cubits/capture_mode.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
 import 'package:moni_app/scanning/screens/draw_zone_screen.dart';
 import 'package:moni_app/scanning/screens/scan_screen.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 20: Capture   (Figma: "iPhone 14 & 15 Pro - 20")
-// ---------------------------------------------------------------------------
 class CaptureScreen extends StatelessWidget {
   const CaptureScreen({super.key});
 
@@ -23,12 +28,12 @@ class CaptureScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PhoneCanvas(
+    return ScreenFrame(
       gradient: AppColors.lightScreen,
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const CanvasZone(
+          const ScreenSection(
               portrait: Rect.fromLTWH(163, 0, 230, 290),
               landscape: Rect.fromLTWH(622, 0, 230, 290),
               clip: true,
@@ -43,13 +48,13 @@ class CaptureScreen extends StatelessWidget {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 225, 393, 300),
               landscape: Rect.fromLTWH(0, 0, 426, 300),
               clip: true,
               feather: 0.06,
               children: [
-                art('Capture/001_L_BG_Rings.png', 0, 0, 393, 852),
+                FigmaImage('Capture/001_L_BG_Rings.png', 0, 0, 393, 852),
                 const Positioned(
                   left: 0,
                   top: 232,
@@ -58,21 +63,22 @@ class CaptureScreen extends StatelessWidget {
                   child: RotatingRoom(),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 55, 393, 170),
               landscape: Rect.fromLTWH(426, 0, 393, 170),
               children: [
-                ...screenHeader(context, const [Seg('Capture')],
-                    'What should MONI capture?'),
+                TitleHeader(
+                    title: const [TitlePart('Capture')],
+                    subtitle: 'What should MONI capture?'),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 525, 355, 212),
               landscape: Rect.fromLTWH(445, 175, 355, 212),
               children: [
                 Positioned(
                   left: 29,
                   top: 531,
-                  child: WideActionButton(
+                  child: RedOption(
                     label: 'Draw a Zone',
                     leading: Icons.draw_outlined,
                     onTap: () => _choose(
@@ -82,7 +88,7 @@ class CaptureScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 601,
-                  child: OptionRow(
+                  child: WhiteOption(
                     label: 'Cover Everything',
                     icon: Icons.crop_free,
                     onTap: () => _choose(context, CaptureMode.coverEverything,
@@ -92,7 +98,7 @@ class CaptureScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 671,
-                  child: OptionRow(
+                  child: WhiteOption(
                     label: 'Go Straight',
                     icon: Icons.north_east,
                     onTap: () => _choose(
@@ -100,11 +106,11 @@ class CaptureScreen extends StatelessWidget {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 738, 355, 85),
               landscape: Rect.fromLTWH(35, 305, 355, 85),
               children: [
-                bottomNavBar(context, 2),
+                const BottomNavBar(active: 2),
               ]),
         ],
       ),

@@ -2,9 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 
-/// The red pill button growing out of [from] (the button's own rect) until,
-/// at [progress] 1, it covers the whole area. Its corners straighten as it
-/// grows, and a brighter rim runs along its growing edge.
 class HoldRevealPainter extends CustomPainter {
   HoldRevealPainter({required this.from, required this.progress});
 

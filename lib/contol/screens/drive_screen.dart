@@ -5,13 +5,19 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
+import 'package:moni_app/contol/cubits/drive_command.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/mode_switcher.dart';
+import 'package:moni_app/custom widgets/drive_key.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/title_header.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 16: Drive   (Figma: "iPhone 14 & 15 Pro - 16")
-// ---------------------------------------------------------------------------
 class DriveScreen extends StatelessWidget {
   const DriveScreen({super.key});
 
@@ -43,7 +49,7 @@ class DriveScreen extends StatelessWidget {
           left: colLeft[c],
           top: rowTop[r],
           child: icon == null
-              ? PadButton(
+              ? DriveKey(
                   width: 104,
                   height: 112,
                   red: true,
@@ -54,7 +60,6 @@ class DriveScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Diamond, as in the Figma STOP key
                       Transform.rotate(
                         angle: math.pi / 4,
                         child: Container(
@@ -67,12 +72,13 @@ class DriveScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 12),
                       Text('STOP',
-                          style: inter(16, FontWeight.w700, AppColors.white,
+                          style: interStyle(
+                              16, FontWeight.w700, AppColors.white,
                               ls: 0.06)),
                     ],
                   ),
                 )
-              : PadButton(
+              : DriveKey(
                   width: 104,
                   height: 112,
                   onTap: () => cubit.drive(commands[r][c]),
@@ -82,7 +88,7 @@ class DriveScreen extends StatelessWidget {
       }
     }
 
-    return PhoneCanvas(
+    return ScreenFrame(
       gradient: const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -91,13 +97,13 @@ class DriveScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 238, 355, 375),
               landscape: Rect.fromLTWH(426, 0, 426, 393),
               clip: true,
               feather: 0.06,
               children: [
-                art('Drive/001_L_BG_Rings.png', 0, 0, 393, 852),
+                FigmaImage('Drive/001_L_BG_Rings.png', 0, 0, 393, 852),
                 const Positioned.fill(
                   child: RippleRings(
                     center: Offset(197.6, 427.9),
@@ -109,28 +115,29 @@ class DriveScreen extends StatelessWidget {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 55, 393, 170),
               landscape: Rect.fromLTWH(16, 6, 393, 170),
               children: [
-                ...screenHeader(
-                    context, const [Seg('Drive')], 'Take manual control.'),
-                modeSwitch(context, 0, left: 269, top: 189),
+                TitleHeader(
+                    title: const [TitlePart('Drive')],
+                    subtitle: 'Take manual control.'),
+                const ModeSwitcher(active: 0, left: 269, top: 189),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 238, 355, 375),
               landscape: Rect.fromLTWH(426, 0, 426, 393),
               children: [
                 ...keys,
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 610, 355, 104),
               landscape: Rect.fromLTWH(35, 184, 355, 104),
               children: [
                 Positioned(
                   left: 29,
                   top: 617,
-                  child: PadButton(
+                  child: DriveKey(
                     width: 163,
                     height: 90,
                     onTap: () => cubit.drive(DriveCommand.rotateLeft),
@@ -141,7 +148,7 @@ class DriveScreen extends StatelessWidget {
                 Positioned(
                   left: 204,
                   top: 617,
-                  child: PadButton(
+                  child: DriveKey(
                     width: 163,
                     height: 90,
                     onTap: () => cubit.drive(DriveCommand.rotateRight),
@@ -150,11 +157,11 @@ class DriveScreen extends StatelessWidget {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(20, 738, 355, 85),
               landscape: Rect.fromLTWH(35, 302, 355, 85),
               children: [
-                bottomNavBar(context, 1),
+                const BottomNavBar(active: 1),
               ]),
         ],
       ),

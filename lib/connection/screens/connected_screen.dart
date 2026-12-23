@@ -2,18 +2,20 @@ import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/lidar_glare.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/core/utils/inter_style.dart';
+import 'package:moni_app/core/utils/red_title.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/red_button.dart';
 
-// ---------------------------------------------------------------------------
-// Screen 10: Connected Successfully!   (Figma: "iPhone 14 & 15 Pro - 10")
-// ---------------------------------------------------------------------------
 class ConnectedScreen extends StatelessWidget {
   const ConnectedScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PhoneCanvas(
+    return ScreenFrame(
       gradient: const LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
@@ -23,15 +25,14 @@ class ConnectedScreen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          // The breathing glow, the LiDAR dome and its glaring rims.
-          const CanvasZone(
+          const ScreenSection(
             portrait: Rect.fromLTWH(0, 215, 393, 330),
             landscape: Rect.fromLTWH(0, 0, 426, 393),
             clip: true,
             feather: 0.06,
             children: [Positioned.fill(child: LidarGlare())],
           ),
-          CanvasZone(
+          ScreenSection(
             portrait: const Rect.fromLTWH(0, 100, 393, 185),
             landscape: const Rect.fromLTWH(430, 50, 393, 185),
             children: [
@@ -43,12 +44,12 @@ class ConnectedScreen extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text.rich(
-                      richLines(
+                      redTitle(
                         const [
-                          [Seg('Connected')],
-                          [Seg('Successfully!', red: true)],
+                          [TitlePart('Connected')],
+                          [TitlePart('Successfully!', red: true)],
                         ],
-                        inter(44, FontWeight.w700, AppColors.ink,
+                        interStyle(44, FontWeight.w700, AppColors.ink,
                             line: 48, ls: -0.025),
                       ),
                       textAlign: TextAlign.center,
@@ -58,7 +59,7 @@ class ConnectedScreen extends StatelessWidget {
                     Text(
                       'MONI is online\nand ready.',
                       textAlign: TextAlign.center,
-                      style: inter(22, FontWeight.w400, AppColors.darkText,
+                      style: interStyle(22, FontWeight.w400, AppColors.darkText,
                           line: 28, ls: -0.01),
                     ),
                   ],
@@ -66,14 +67,14 @@ class ConnectedScreen extends StatelessWidget {
               ),
             ],
           ),
-          CanvasZone(
+          ScreenSection(
             portrait: const Rect.fromLTWH(25, 750, 346, 74),
             landscape: const Rect.fromLTWH(451, 270, 346, 74),
             children: [
               Positioned(
                 left: 29,
                 top: 756,
-                child: PrimaryButton(
+                child: RedButton(
                   label: 'Continue',
                   onTap: () => goHome(context),
                 ),

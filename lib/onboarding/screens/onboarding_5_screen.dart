@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/crack_scan.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
-import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/canvas_zone.dart';
+import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/onboarding_title.dart';
 
-/// 05 Spot Finishing Problems   (Figma: "iPhone 14 & 15 Pro - 6")
 class Onboarding5Screen extends StatelessWidget {
   const Onboarding5Screen({super.key});
 
@@ -24,14 +25,14 @@ class Onboarding5Screen extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 280, 393, 450),
               landscape: Rect.fromLTWH(0, 0, 426, 393),
               clip: true,
               feather: 0.06,
               children: [
-                art('Onboarding 5/001_L_BG_Silver_scan.png', 0, 26, 393, 826),
-                // Faint rings expanding behind the wall.
+                FigmaImage(
+                    'Onboarding 5/001_L_BG_Silver_scan.png', 0, 26, 393, 826),
                 const Positioned.fill(
                   child: RippleRings(
                     center: Offset(157.6, 495.7),
@@ -41,7 +42,6 @@ class Onboarding5Screen extends StatelessWidget {
                     maxOpacity: 0.3,
                   ),
                 ),
-                // Cracks form, then the grid and the brackets scan the right face.
                 const Positioned(
                   left: 0,
                   top: 26,
@@ -49,7 +49,6 @@ class Onboarding5Screen extends StatelessWidget {
                   height: 826,
                   child: CrackScan(),
                 ),
-                // "OB · Fade" layer
                 const Positioned(
                   left: 0,
                   top: 632,
@@ -71,15 +70,15 @@ class Onboarding5Screen extends StatelessWidget {
                   ),
                 ),
               ]),
-          CanvasZone(
+          ScreenSection(
               portrait: Rect.fromLTWH(0, 110, 393, 225),
               landscape: Rect.fromLTWH(430, 70, 393, 225),
               children: [
-                onboardingCopy(
+                OnboardingTitle(
                   '05',
                   const [
-                    [Seg('Spot')],
-                    [Seg('Finishing Problems', red: true)],
+                    [TitlePart('Spot')],
+                    [TitlePart('Finishing Problems', red: true)],
                   ],
                   'Identify construction defects\nand incomplete work\nwith precision.',
                 ),
