@@ -11,6 +11,8 @@ import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
+import 'package:moni_app/settings/screens/library_screen.dart';
+import 'package:moni_app/settings/screens/projects_screen.dart';
 import 'package:moni_app/settings/screens/reports_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -28,6 +30,8 @@ class SettingsScreen extends StatelessWidget {
   static const _pages = <String, Widget>{
     'Connections': ConnectRobotScreen(),
     'Reports': ReportsScreen(),
+    'Library': LibraryScreen(),
+    'Projects': ProjectsScreen(),
   };
 
   @override

@@ -47,6 +47,8 @@ flutter:
     - "lib/assets/images/3D Scans/"
     - "lib/assets/images/Reports/"
     - "lib/assets/images/Settings/"
+    - "lib/assets/images/Library/"
+    - "lib/assets/images/Projects/"
     - "lib/assets/images/Capture/"
     - "lib/assets/images/Draw Zone/"
     - "lib/assets/images/Scan/"
