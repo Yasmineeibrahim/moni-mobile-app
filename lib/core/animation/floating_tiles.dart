@@ -59,7 +59,7 @@ class _FloatingTilesState extends State<FloatingTiles>
   )..repeat();
 
   static const double _imageWidth = 739;
-  static const String _dir = 'assets/images/Onboarding 6';
+  static const String _dir = 'lib/assets/images/Onboarding 6';
 
   static const _base = _Layer(
     '003_I_Glass_base.png',

@@ -40,7 +40,7 @@ class _ShieldRevealState extends State<ShieldReveal>
   )..repeat();
 
   static const double _imageWidth = 1083; // illustration pixels
-  static const String _dir = 'assets/images/Onboarding 4';
+  static const String _dir = 'lib/assets/images/Onboarding 4';
 
   static const _glow = _Layer('007_L_OB_Shield_glow.png', 0, 0, 1083, 1000);
   static const _helmet = _Layer('008_L_OB_Helmet.png', 507, 306, 364, 253);

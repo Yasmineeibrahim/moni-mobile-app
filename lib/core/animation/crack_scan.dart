@@ -41,7 +41,7 @@ class _CrackScanState extends State<CrackScan>
   )..repeat();
 
   static const double _imageWidth = 762;
-  static const String _dir = 'assets/images/Onboarding 5';
+  static const String _dir = 'lib/assets/images/Onboarding 5';
 
   static const _wall = _Layer('003_I_Wall.png', 0, 612.1, 761.3, 988.1);
   static const _grid = _Layer('004_I_Grid.png', 301, 610, 461.3, 989.7);

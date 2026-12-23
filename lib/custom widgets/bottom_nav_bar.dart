@@ -82,12 +82,12 @@ Widget art(String file, double l, double t, double w, double h) {
     width: w,
     height: h,
     child: Image.asset(
-      'assets/images/$file',
+      'lib/assets/images/$file',
       fit: BoxFit.fill,
       filterQuality: FilterQuality.high,
       // If a file is missing or broken, show nothing and name it in the terminal.
       errorBuilder: (context, error, stack) {
-        debugPrint('PROBLEM WITH IMAGE: assets/images/$file');
+        debugPrint('PROBLEM WITH IMAGE: lib/assets/images/$file');
         return const SizedBox.shrink();
       },
     ),
@@ -101,12 +101,12 @@ Widget artW(String file, double l, double t, double w) {
     top: t,
     width: w,
     child: Image.asset(
-      'assets/images/$file',
+      'lib/assets/images/$file',
       width: w,
       fit: BoxFit.fitWidth,
       filterQuality: FilterQuality.high,
       errorBuilder: (context, error, stack) {
-        debugPrint('PROBLEM WITH IMAGE: assets/images/$file');
+        debugPrint('PROBLEM WITH IMAGE: lib/assets/images/$file');
         return const SizedBox.shrink();
       },
     ),

@@ -31,7 +31,7 @@ class _RadarSweepState extends State<RadarSweep>
         fit: StackFit.expand,
         children: [
           Image.asset(
-            'assets/images/Connecting/024_p_Radar_base.png',
+            'lib/assets/images/Connecting/024_p_Radar_base.png',
             fit: BoxFit.fill,
             filterQuality: FilterQuality.high,
           ),

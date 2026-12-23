@@ -11,9 +11,9 @@ class LidarGlare extends StatefulWidget {
   const LidarGlare({super.key});
 
   static const List<String> maskAssets = [
-    'assets/images/Connected/011_p_Rim_top.png',
-    'assets/images/Connected/012_p_Rim_lower.png',
-    'assets/images/Connected/013_p_Rim_halo.png',
+    'lib/assets/images/Connected/011_p_Rim_top.png',
+    'lib/assets/images/Connected/012_p_Rim_lower.png',
+    'lib/assets/images/Connected/013_p_Rim_halo.png',
   ];
 
   @override
@@ -71,7 +71,7 @@ class _LidarGlareState extends State<LidarGlare>
   }
 
   Widget _image(String file) => Image.asset(
-        'assets/images/Connected/$file',
+        'lib/assets/images/Connected/$file',
         fit: BoxFit.fill,
         filterQuality: FilterQuality.high,
       );

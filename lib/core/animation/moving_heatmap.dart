@@ -16,7 +16,7 @@ class MovingHeatmap extends StatefulWidget {
   final Duration duration;
 
   static const String gridMaskAsset =
-      'assets/images/Onboarding 3/007_L_OB_Grid_mask.png';
+      'lib/assets/images/Onboarding 3/007_L_OB_Grid_mask.png';
 
   @override
   State<MovingHeatmap> createState() => _MovingHeatmapState();

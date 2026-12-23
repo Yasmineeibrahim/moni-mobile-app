@@ -116,7 +116,7 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
                   width: 226,
                   height: 235.3,
                   child: WifiSpin3D(
-                    asset: 'assets/images/Wi-Fi Setup/016_L_OB_Wi-Fi_icon.png',
+                    asset: 'lib/assets/images/Wi-Fi Setup/016_L_OB_Wi-Fi_icon.png',
                     axis: 0.545,
                   ),
                 ),
