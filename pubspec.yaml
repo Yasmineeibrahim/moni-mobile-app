@@ -37,6 +37,7 @@ flutter:
     - "lib/assets/images/On Hold/"
     - "lib/assets/images/Drive/"
     - "lib/assets/images/Nudge/"
+    - "lib/assets/images/Eyes/"
     - "lib/assets/images/Capture/"
     - "lib/assets/images/Draw Zone/"
     - "lib/assets/images/Scan/"
