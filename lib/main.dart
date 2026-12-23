@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:moni_app/connection/cubits/connection_cubit.dart';
-import 'package:moni_app/connection/screens/not_responding_screen.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
 import 'package:moni_app/home/cubits/home_cubit.dart';
 import 'package:moni_app/onboarding/screens/onboarding_7_screen.dart';
@@ -35,8 +34,7 @@ class MainApp extends StatelessWidget {
       ],
       child: const MaterialApp(
         debugShowCheckedModeBanner: false,
-        // home: OnboardingScreen(),
-        home: NotRespondingScreen(),
+        home: OnboardingScreen(),
       ),
     );
   }

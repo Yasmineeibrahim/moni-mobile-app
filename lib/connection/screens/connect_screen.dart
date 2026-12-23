@@ -232,12 +232,12 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                         child: _idBox(state.robotId)),
                   ]),
               CanvasZone(
-                  portrait: Rect.fromLTWH(25, 750, 346, 100),
+                  portrait: Rect.fromLTWH(25, 730, 346, 100),
                   landscape: Rect.fromLTWH(451, 282, 346, 100),
                   children: [
                     Positioned(
                       left: 29,
-                      top: 756,
+                      top: 736,
                       child: PrimaryButton(
                         label: 'Connect',
                         // Greyed out until all 5 digits are typed (as in the Figma
@@ -249,7 +249,7 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                     Positioned(
                       left: 0,
                       right: 0,
-                      top: 818,
+                      top: 798,
                       child: Center(
                         child: GestureDetector(
                           behavior: HitTestBehavior.opaque,
