@@ -13,10 +13,11 @@ import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/core/utils/red_title.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/red_button.dart';
 import 'package:moni_app/custom widgets/id_input.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
+import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/text_link.dart';
 
 class ConnectRobotScreen extends StatefulWidget {
   const ConnectRobotScreen({super.key});
@@ -162,33 +163,21 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                     Positioned(
                       left: 29,
                       top: 736,
-                      child: RedButton(
+                      child: PillButton(
                         label: 'Connect',
-                        onTap: state.isIdComplete ? _connect : null,
+                        red: true,
+                        trailing: Icons.arrow_forward,
+                        enabled: state.isIdComplete,
+                        onTap: _connect,
                       ),
                     ),
                     Positioned(
                       left: 0,
                       right: 0,
-                      top: 798,
+                      top: 792,
                       child: Center(
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: _setUpWifi,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 6),
-                            child: Text(
-                              'Set up Wi-Fi',
-                              style: interStyle(
-                                      16, FontWeight.w600, AppColors.redBright)
-                                  .copyWith(
-                                decoration: TextDecoration.underline,
-                                decorationColor: AppColors.redBright,
-                              ),
-                            ),
-                          ),
-                        ),
+                        child: TextLink('Set up Wi-Fi',
+                            red: true, onTap: _setUpWifi),
                       ),
                     ),
                   ]),

@@ -13,8 +13,9 @@ import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/core/utils/red_title.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/progress_bar.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 
 class ConnectingScreen extends StatefulWidget {
   const ConnectingScreen({super.key, this.joiningWifi = false});
@@ -147,53 +148,17 @@ class _ConnectingScreenState extends State<ConnectingScreen>
                       animation: _c,
                       builder: (context, _) {
                         final t = Curves.easeInOut.transform(_c.value);
-                        return Row(
-                          children: [
-                            SizedBox(
-                              width: 250,
-                              height: 12,
-                              child: Stack(
-                                children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: AppColors.track,
-                                      borderRadius: BorderRadius.circular(6),
-                                    ),
-                                  ),
-                                  Container(
-                                    width: 250 * t,
-                                    height: 12,
-                                    decoration: BoxDecoration(
-                                      gradient: const LinearGradient(colors: [
-                                        AppColors.redGlow,
-                                        AppColors.red,
-                                      ]),
-                                      borderRadius: BorderRadius.circular(6),
-                                      boxShadow: const [
-                                        BoxShadow(
-                                          color: AppColors.redShadow,
-                                          blurRadius: 10,
-                                          offset: Offset(0, 3),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 16),
-                            SizedBox(
-                              width: 70,
-                              child: Text(
-                                '${(t * 100).round()}%',
-                                maxLines: 1,
-                                softWrap: false,
-                                style: interStyle(
-                                    22, FontWeight.w700, AppColors.ink,
-                                    ls: -0.01),
-                              ),
-                            ),
-                          ],
+                        return ProgressBar(
+                          value: t,
+                          width: 250,
+                          thickness: 12,
+                          fill: const LinearGradient(
+                              colors: [AppColors.redGlow, AppColors.red]),
+                          glow: const BoxShadow(
+                              color: AppColors.redShadow,
+                              blurRadius: 10,
+                              offset: Offset(0, 3)),
+                          percent: 22,
                         );
                       },
                     ),

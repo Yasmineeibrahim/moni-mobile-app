@@ -7,10 +7,10 @@ import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/hold_overlay.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/status_icons.dart';
-import 'package:moni_app/custom widgets/stop_button.dart';
+import 'package:moni_app/custom widgets/title_header.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
 import 'package:moni_app/scanning/screens/live_map_screen.dart';
 
@@ -92,8 +92,7 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
                   portrait: Rect.fromLTWH(0, 55, 393, 290),
                   landscape: Rect.fromLTWH(426, 0, 426, 255),
                   children: [
-                    StatusIcons(onlineDot: true, greenBattery: true),
-                    StopButton(top: 68, onTap: () => openOnHold(context)),
+                    const TitleHeader(),
                     Positioned(
                       left: 30,
                       top: 141,
@@ -157,41 +156,11 @@ class _ScanScreenState extends State<ScanScreen> with TickerProviderStateMixin {
                         onTapCancel: _release,
                         child: AnimatedBuilder(
                           animation: _hold,
-                          builder: (context, _) {
-                            return Container(
-                              clipBehavior: Clip.antiAlias,
-                              decoration: BoxDecoration(
-                                gradient: AppColors.primaryGradient,
-                                borderRadius: BorderRadius.circular(28),
-                                boxShadow: const [
-                                  BoxShadow(
-                                      color: AppColors.buttonShadow,
-                                      blurRadius: 10,
-                                      offset: Offset(0, 8)),
-                                ],
-                              ),
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  Positioned.fill(
-                                    child: Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: FractionallySizedBox(
-                                        widthFactor: _hold.value,
-                                        heightFactor: 1,
-                                        child: const ColoredBox(
-                                            color: Color(0x33FFFFFF)),
-                                      ),
-                                    ),
-                                  ),
-                                  Text(done ? 'Scanning…' : 'Press & Hold',
-                                      style: interStyle(
-                                          17, FontWeight.w600, AppColors.white,
-                                          ls: -0.01)),
-                                ],
-                              ),
-                            );
-                          },
+                          builder: (context, _) => PillButton(
+                            label: done ? 'Scanning…' : 'Press & Hold',
+                            red: true,
+                            fill: _hold.value,
+                          ),
                         ),
                       ),
                     ),

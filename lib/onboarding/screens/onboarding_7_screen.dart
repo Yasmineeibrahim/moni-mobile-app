@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/connection/screens/connect_screen.dart';
 import 'package:moni_app/core/services/navigation.dart';
-import 'package:moni_app/core/utils/inter_style.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/text_link.dart';
 import 'package:moni_app/onboarding/screens/onboarding_1_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_2_screen.dart';
 import 'package:moni_app/onboarding/screens/onboarding_3_screen.dart';
@@ -80,16 +80,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 Positioned(
                   left: 331 - 12,
                   top: 84 - 12,
-                  child: GestureDetector(
-                    behavior: HitTestBehavior.opaque,
-                    onTap: () => _goTo(_slides.length - 1),
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Text('Skip',
-                          style:
-                              interStyle(16, FontWeight.w500, AppColors.ink)),
-                    ),
-                  ),
+                  child:
+                      TextLink('Skip', onTap: () => _goTo(_slides.length - 1)),
                 ),
               ]),
           ScreenSection(

@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/custom widgets/red_switch.dart';
-import 'package:moni_app/custom widgets/home_card.dart';
+import 'package:moni_app/custom widgets/white_card.dart';
 import 'package:moni_app/home/cubits/home_cubit.dart';
 import 'package:moni_app/home/cubits/home_state.dart';
 
@@ -13,7 +13,7 @@ class SleepCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
+    return WhiteCard(
       left: 29,
       top: 632,
       width: 338,

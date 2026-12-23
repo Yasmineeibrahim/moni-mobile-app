@@ -11,13 +11,14 @@ import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/core/utils/red_title.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/wifi_divider.dart';
-import 'package:moni_app/custom widgets/wifi_row.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/status_icons.dart';
 import 'package:moni_app/custom widgets/stop_button.dart';
+import 'package:moni_app/custom widgets/white_card.dart';
+import 'package:moni_app/custom widgets/wifi_divider.dart';
+import 'package:moni_app/custom widgets/wifi_row.dart';
 
 class WifiSetupScreen extends StatefulWidget {
   const WifiSetupScreen({super.key});
@@ -129,103 +130,90 @@ class _WifiSetupScreenState extends State<WifiSetupScreen> {
               portrait: Rect.fromLTWH(18, 423, 357, 400),
               landscape: Rect.fromLTWH(426, 0, 426, 393),
               children: [
-                Positioned(
+                WhiteCard(
                   left: 26,
                   top: 431,
                   width: 338,
-                  child: Container(
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      border: Border.all(color: AppColors.line),
-                      borderRadius: BorderRadius.circular(20),
-                      boxShadow: const [
-                        BoxShadow(
-                            color: AppColors.softShadow,
-                            blurRadius: 28,
-                            offset: Offset(0, 10)),
+                  radius: 20,
+                  border: AppColors.line,
+                  shadow: const BoxShadow(
+                      color: AppColors.softShadow,
+                      blurRadius: 28,
+                      offset: Offset(0, 10)),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      for (var i = 0;
+                          i < ConnectionCubit.networks.length;
+                          i++) ...[
+                        if (i > 0) const WifiDivider(),
+                        WifiRow(
+                          name: ConnectionCubit.networks[i],
+                          selected: i == state.selectedNetwork,
+                          onTap: () =>
+                              context.read<ConnectionCubit>().selectNetwork(i),
+                        ),
                       ],
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        for (var i = 0;
-                            i < ConnectionCubit.networks.length;
-                            i++) ...[
-                          if (i > 0) const WifiDivider(),
-                          WifiRow(
-                            name: ConnectionCubit.networks[i],
-                            selected: i == state.selectedNetwork,
-                            onTap: () => context
-                                .read<ConnectionCubit>()
-                                .selectNetwork(i),
-                          ),
-                        ],
-                      ],
-                    ),
+                    ],
                   ),
                 ),
-                Positioned(
+                WhiteCard(
                   left: 26,
                   top: 649,
                   width: 338,
                   height: 60,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      border: Border.all(color: AppColors.lightGrey),
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: const [
-                        BoxShadow(
-                            color: Color(0x0A000000),
-                            blurRadius: 18,
-                            offset: Offset(0, 6)),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.key_outlined,
-                            size: 22, color: AppColors.redBright),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: TextField(
-                            controller: _password,
-                            obscureText: state.hidePassword,
-                            style:
-                                interStyle(17, FontWeight.w400, AppColors.ink),
-                            cursorColor: AppColors.red,
-                            decoration: InputDecoration(
-                              isCollapsed: true,
-                              border: InputBorder.none,
-                              hintText: 'Password',
-                              hintStyle: interStyle(
-                                  17, FontWeight.w400, AppColors.hint),
-                            ),
-                            onSubmitted: (_) => _join(),
+                  radius: 18,
+                  border: AppColors.lightGrey,
+                  shadow: const BoxShadow(
+                      color: Color(0x0A000000),
+                      blurRadius: 18,
+                      offset: Offset(0, 6)),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.key_outlined,
+                          size: 22, color: AppColors.redBright),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _password,
+                          obscureText: state.hidePassword,
+                          style: interStyle(17, FontWeight.w400, AppColors.ink),
+                          cursorColor: AppColors.red,
+                          decoration: InputDecoration(
+                            isCollapsed: true,
+                            border: InputBorder.none,
+                            hintText: 'Password',
+                            hintStyle:
+                                interStyle(17, FontWeight.w400, AppColors.hint),
                           ),
+                          onSubmitted: (_) => _join(),
                         ),
-                        const SizedBox(width: 12),
-                        GestureDetector(
-                          onTap: () => context
-                              .read<ConnectionCubit>()
-                              .togglePasswordVisibility(),
-                          child: Icon(
-                            state.hidePassword
-                                ? Icons.visibility_off_outlined
-                                : Icons.visibility_outlined,
-                            size: 22,
-                            color: AppColors.ink,
-                          ),
+                      ),
+                      const SizedBox(width: 12),
+                      GestureDetector(
+                        onTap: () => context
+                            .read<ConnectionCubit>()
+                            .togglePasswordVisibility(),
+                        child: Icon(
+                          state.hidePassword
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                          size: 22,
+                          color: AppColors.ink,
                         ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
                 Positioned(
                   left: 29,
                   top: 756,
-                  child: RedButton(label: 'Join', onTap: _join),
+                  child: PillButton(
+                      label: 'Join',
+                      red: true,
+                      trailing: Icons.arrow_forward,
+                      onTap: _join),
                 ),
               ]),
         ],

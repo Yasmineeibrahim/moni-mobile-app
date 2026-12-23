@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/custom widgets/progress_bar.dart';
 
 class NudgeSlider extends StatelessWidget {
   final double fraction;
@@ -18,7 +19,6 @@ class NudgeSlider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final x = fraction * (_w - _knob);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onPanStart: (d) => _set(d.localPosition.dx),
@@ -27,50 +27,16 @@ class NudgeSlider extends StatelessWidget {
       child: SizedBox(
         width: _w,
         height: 28,
-        child: Stack(
-          children: [
-            Positioned(
-              left: 0,
-              right: 0,
-              top: 12,
-              height: 4,
-              child: Container(
-                decoration: BoxDecoration(
-                    color: AppColors.lightGrey,
-                    borderRadius: BorderRadius.circular(2)),
-              ),
-            ),
-            Positioned(
-              left: 0,
-              top: 12,
-              width: x + _knob / 2,
-              height: 4,
-              child: Container(
-                decoration: BoxDecoration(
-                    color: AppColors.redBright,
-                    borderRadius: BorderRadius.circular(2)),
-              ),
-            ),
-            Positioned(
-              left: x,
-              top: 2,
-              child: Container(
-                width: _knob,
-                height: _knob,
-                decoration: BoxDecoration(
-                  color: AppColors.white,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: AppColors.redBright, width: 2),
-                  boxShadow: const [
-                    BoxShadow(
-                        color: Color(0x33000000),
-                        blurRadius: 6,
-                        offset: Offset(0, 2)),
-                  ],
-                ),
-              ),
-            ),
-          ],
+        child: Center(
+          child: ProgressBar(
+            value: fraction,
+            width: _w,
+            thickness: 4,
+            track: AppColors.lightGrey,
+            fill: const LinearGradient(
+                colors: [AppColors.redBright, AppColors.redBright]),
+            knob: _knob,
+          ),
         ),
       ),
     );

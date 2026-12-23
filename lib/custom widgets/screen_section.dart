@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import 'package:moni_app/custom widgets/landscape_scope.dart';
 import 'package:moni_app/custom widgets/edge_fade.dart';
+import 'package:moni_app/custom widgets/landscape_scope.dart';
 
 class ScreenSection extends StatelessWidget {
   const ScreenSection({

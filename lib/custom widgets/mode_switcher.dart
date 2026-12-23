@@ -6,6 +6,7 @@ import 'package:moni_app/contol/screens/eyes_screen.dart';
 import 'package:moni_app/contol/screens/nearby_screen.dart';
 import 'package:moni_app/contol/screens/nudge_screen.dart';
 import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/custom widgets/white_card.dart';
 
 class ModeSwitcher extends StatelessWidget {
   final int active;
@@ -31,47 +32,37 @@ class ModeSwitcher extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Positioned(
+    return WhiteCard(
       left: left,
       top: top,
       width: 108,
       height: 32,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.white,
-          border: Border.all(color: AppColors.line),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
-            BoxShadow(
-                color: AppColors.softShadow,
-                blurRadius: 12,
-                offset: Offset(0, 4)),
-          ],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            for (var i = 0; i < _icons.length; i++)
-              GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  if (i != active) replaceAll(context, _screens[i]);
-                },
-                child: Container(
-                  width: 26,
-                  height: 26,
-                  decoration: BoxDecoration(
-                    color:
-                        i == active ? AppColors.redBright : Colors.transparent,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Icon(_icons[i],
-                      size: 16,
-                      color: i == active ? AppColors.white : AppColors.step),
+      radius: 16,
+      border: AppColors.line,
+      shadow: const BoxShadow(
+          color: AppColors.softShadow, blurRadius: 12, offset: Offset(0, 4)),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          for (var i = 0; i < _icons.length; i++)
+            GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: () {
+                if (i != active) replaceAll(context, _screens[i]);
+              },
+              child: Container(
+                width: 26,
+                height: 26,
+                decoration: BoxDecoration(
+                  color: i == active ? AppColors.redBright : Colors.transparent,
+                  shape: BoxShape.circle,
                 ),
+                child: Icon(_icons[i],
+                    size: 16,
+                    color: i == active ? AppColors.white : AppColors.step),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }

@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/robot_pulse.dart';
 import 'package:moni_app/core/models/title_part.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/half_button.dart';
-import 'package:moni_app/custom widgets/map_progress.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
+import 'package:moni_app/custom widgets/progress_bar.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/stat_column.dart';
@@ -58,7 +59,23 @@ class LiveMapScreen extends StatelessWidget {
               portrait: const Rect.fromLTWH(20, 528, 355, 196),
               landscape: const Rect.fromLTWH(35, 148, 355, 150),
               children: [
-                MapProgress(value: s.progress),
+                Positioned(
+                  left: 29,
+                  top: 537,
+                  child: ProgressBar(
+                    value: s.progress,
+                    width: 274,
+                    knob: 22,
+                    knobBorder: 3,
+                    glow: const BoxShadow(
+                        color: AppColors.redShadow,
+                        blurRadius: 8,
+                        offset: Offset(0, 3)),
+                    percent: 20,
+                    gap: 23,
+                    duration: const Duration(milliseconds: 900),
+                  ),
+                ),
                 StatColumn(
                     centerX: 85,
                     icon: Icons.crop_free,
@@ -74,18 +91,26 @@ class LiveMapScreen extends StatelessWidget {
                     icon: Icons.photo_camera_outlined,
                     value: '${s.photos}',
                     label: 'Photos'),
-                HalfButton(
+                Positioned(
                   left: 29,
-                  label: s.paused ? 'Resume' : 'Pause',
-                  icon: s.paused ? Icons.play_arrow_rounded : Icons.pause,
-                  onTap: cubit.togglePause,
+                  top: 660,
+                  child: PillButton(
+                    label: s.paused ? 'Resume' : 'Pause',
+                    icon: s.paused ? Icons.play_arrow_rounded : Icons.pause,
+                    width: 163,
+                    onTap: cubit.togglePause,
+                  ),
                 ),
-                HalfButton(
+                Positioned(
                   left: 204,
-                  label: 'Wrap Up',
-                  icon: Icons.check,
-                  red: true,
-                  onTap: cubit.wrapUp,
+                  top: 660,
+                  child: PillButton(
+                    label: 'Wrap Up',
+                    icon: Icons.check,
+                    red: true,
+                    width: 163,
+                    onTap: cubit.wrapUp,
+                  ),
                 ),
               ]),
           const ScreenSection(

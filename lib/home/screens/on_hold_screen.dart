@@ -4,13 +4,12 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/core/models/title_part.dart';
 import 'package:moni_app/core/services/navigation.dart';
-import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
-import 'package:moni_app/custom widgets/white_button.dart';
 
 class OnHoldScreen extends StatelessWidget {
   const OnHoldScreen({super.key});
@@ -69,17 +68,22 @@ class OnHoldScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 598,
-                  child: RedButton(
+                  child: PillButton(
                     label: 'Carry On',
+                    red: true,
+                    trailing: Icons.arrow_forward,
                     onTap: () => goHome(context),
                   ),
                 ),
                 Positioned(
                   left: 29,
                   top: 668,
-                  child: WhiteButton(
+                  child: PillButton(
                     label: 'Drive It Myself',
                     icon: Icons.sports_esports_outlined,
+                    iconColor: AppColors.redBright,
+                    iconSize: 26,
+                    gap: 10,
                     onTap: () => goTab(context, 1),
                   ),
                 ),

@@ -6,9 +6,9 @@ import 'package:moni_app/core/models/title_part.dart';
 import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/core/utils/red_title.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 
 class ConnectedScreen extends StatelessWidget {
   const ConnectedScreen({super.key});
@@ -74,8 +74,10 @@ class ConnectedScreen extends StatelessWidget {
               Positioned(
                 left: 29,
                 top: 756,
-                child: RedButton(
+                child: PillButton(
                   label: 'Continue',
+                  red: true,
+                  trailing: Icons.arrow_forward,
                   onTap: () => goHome(context),
                 ),
               ),

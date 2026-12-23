@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/app_colors.dart';
+import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/home_tile.dart';
-import 'package:moni_app/custom widgets/survey_card.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/status_icons.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/sleep_card.dart';
-import 'package:moni_app/custom widgets/big_stop_button.dart';
+import 'package:moni_app/custom widgets/status_icons.dart';
+import 'package:moni_app/custom widgets/stop_button.dart';
+import 'package:moni_app/custom widgets/survey_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -33,7 +34,11 @@ class HomeScreen extends StatelessWidget {
                     signalSize: 24,
                     batterySize: 26,
                     signalBars: true),
-                const BigStopButton(),
+                StopButton(
+                    left: 255,
+                    top: 65,
+                    big: true,
+                    onTap: () => openOnHold(context)),
                 Positioned(
                   left: 29,
                   top: 120,

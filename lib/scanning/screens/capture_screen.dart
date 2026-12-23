@@ -6,13 +6,12 @@ import 'package:moni_app/core/animation/ripple_rings.dart';
 import 'package:moni_app/core/animation/rotating_room.dart';
 import 'package:moni_app/core/models/title_part.dart';
 import 'package:moni_app/core/services/navigation.dart';
-import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/white_option.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
-import 'package:moni_app/custom widgets/red_option.dart';
 import 'package:moni_app/scanning/cubits/capture_mode.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
 import 'package:moni_app/scanning/screens/draw_zone_screen.dart';
@@ -78,9 +77,14 @@ class CaptureScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 531,
-                  child: RedOption(
+                  child: PillButton(
                     label: 'Draw a Zone',
-                    leading: Icons.draw_outlined,
+                    red: true,
+                    spread: true,
+                    icon: Icons.draw_outlined,
+                    trailing: Icons.chevron_right,
+                    iconSize: 24,
+                    gap: 12,
                     onTap: () => _choose(
                         context, CaptureMode.drawZone, const DrawZoneScreen()),
                   ),
@@ -88,8 +92,13 @@ class CaptureScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 601,
-                  child: WhiteOption(
+                  child: PillButton(
                     label: 'Cover Everything',
+                    spread: true,
+                    trailing: Icons.chevron_right,
+                    iconColor: AppColors.redBright,
+                    iconSize: 24,
+                    gap: 12,
                     icon: Icons.crop_free,
                     onTap: () => _choose(context, CaptureMode.coverEverything,
                         const ScanScreen()),
@@ -98,8 +107,13 @@ class CaptureScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 671,
-                  child: WhiteOption(
+                  child: PillButton(
                     label: 'Go Straight',
+                    spread: true,
+                    trailing: Icons.chevron_right,
+                    iconColor: AppColors.redBright,
+                    iconSize: 24,
+                    gap: 12,
                     icon: Icons.north_east,
                     onTap: () => _choose(
                         context, CaptureMode.goStraight, const ScanScreen()),

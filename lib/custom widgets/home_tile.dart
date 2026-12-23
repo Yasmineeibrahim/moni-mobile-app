@@ -4,7 +4,7 @@ import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
-import 'package:moni_app/custom widgets/home_card.dart';
+import 'package:moni_app/custom widgets/white_card.dart';
 
 class HomeTile extends StatelessWidget {
   final double left;
@@ -24,7 +24,7 @@ class HomeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return HomeCard(
+    return WhiteCard(
       left: left,
       top: 450,
       width: 162,

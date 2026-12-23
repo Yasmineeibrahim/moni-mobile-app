@@ -4,14 +4,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/contol/cubits/control_cubit.dart';
 import 'package:moni_app/core/models/title_part.dart';
-import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
-import 'package:moni_app/custom widgets/screen_section.dart';
+import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/mode_switcher.dart';
-import 'package:moni_app/custom widgets/nudge_dial.dart';
 import 'package:moni_app/custom widgets/nudge_column.dart';
+import 'package:moni_app/custom widgets/nudge_dial.dart';
+import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
-import 'package:moni_app/custom widgets/red_button.dart';
+import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
 
 class NudgeScreen extends StatelessWidget {
@@ -33,7 +33,7 @@ class NudgeScreen extends StatelessWidget {
               clip: true,
               feather: 0.06,
               children: [
-                FigmaImage('Nudge/001_L_BG_Glow.png', 0, 0, 393, 852),
+                FigmaImage('Nudge/001_L_BG_Glow_clean.png', 0, 0, 393, 852),
               ]),
           const ScreenSection(
               portrait: Rect.fromLTWH(0, 55, 393, 165),
@@ -78,10 +78,10 @@ class NudgeScreen extends StatelessWidget {
                 Positioned(
                   left: 29,
                   top: 661,
-                  child: RedButton(
+                  child: PillButton(
                     label: 'Move',
-                    arrow: false,
-                    leading: Icons.arrow_upward,
+                    red: true,
+                    icon: Icons.arrow_upward,
                     onTap: cubit.move,
                   ),
                 ),
