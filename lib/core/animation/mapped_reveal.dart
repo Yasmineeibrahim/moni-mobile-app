@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import 'package:moni_app/core/models/piece_image.dart';
@@ -11,15 +13,20 @@ class MappedReveal extends StatefulWidget {
 }
 
 class _MappedRevealState extends State<MappedReveal>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1600),
   )..forward();
 
+  late final AnimationController _float = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 5000),
+  )..repeat();
+
   static const _dir = 'lib/assets/images/Mapped';
   static const _card =
-      PieceImage('013_I_Floor_plan_card.png', 23, 336, 214, 156);
+      PieceImage('013_I_Floor_plan_card_clean.png', 23, 336, 214, 156);
   static const _room = PieceImage('014_I_3D_room.png', 159, 272, 210, 194);
   static const _badge = PieceImage('015_I_Done_badge.png', 151, 388, 68, 70);
 
@@ -30,6 +37,7 @@ class _MappedRevealState extends State<MappedReveal>
   @override
   void dispose() {
     _c.dispose();
+    _float.dispose();
     super.dispose();
   }
 
@@ -37,11 +45,14 @@ class _MappedRevealState extends State<MappedReveal>
   Widget build(BuildContext context) {
     return Positioned.fill(
       child: AnimatedBuilder(
-        animation: _c,
+        animation: Listenable.merge([_c, _float]),
         builder: (context, _) {
           final card = _cardIn.transform(_c.value);
           final room = _roomIn.transform(_c.value);
           final badge = _badgeIn.transform(_c.value);
+          final a = 2 * math.pi * _float.value;
+          final cardBob = Offset(0, -5 * math.sin(a)) * card;
+          final roomBob = Offset(0, -6 * math.sin(a + 2.2)) * room;
           return Stack(
             clipBehavior: Clip.none,
             children: [
@@ -49,7 +60,7 @@ class _MappedRevealState extends State<MappedReveal>
                 k: 1,
                 dir: _dir,
                 _card,
-                _card.center + Offset(-48, 16) * (1 - card),
+                _card.center + Offset(-48, 16) * (1 - card) + cardBob,
                 1,
                 card,
               ),
@@ -57,7 +68,7 @@ class _MappedRevealState extends State<MappedReveal>
                 k: 1,
                 dir: _dir,
                 _room,
-                _room.center + Offset(48, -16) * (1 - room),
+                _room.center + Offset(48, -16) * (1 - room) + roomBob,
                 1,
                 room,
               ),
