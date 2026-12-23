@@ -6,6 +6,7 @@ import 'package:moni_app/contol/cubits/control_cubit.dart';
 import 'package:moni_app/home/cubits/home_cubit.dart';
 import 'package:moni_app/onboarding/screens/onboarding_7_screen.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
+import 'package:moni_app/viewing/cubits/viewing_cubit.dart';
 
 class MainApp extends StatelessWidget {
   const MainApp({super.key});
@@ -18,6 +19,7 @@ class MainApp extends StatelessWidget {
         BlocProvider(create: (_) => HomeCubit()),
         BlocProvider(create: (_) => ControlCubit()),
         BlocProvider(create: (_) => ScanningCubit()),
+        BlocProvider(create: (_) => ViewingCubit()),
       ],
       child: const MaterialApp(
         debugShowCheckedModeBanner: false,

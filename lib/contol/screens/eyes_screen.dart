@@ -6,7 +6,7 @@ import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/camera_card.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
-import 'package:moni_app/custom widgets/colour_switch.dart';
+import 'package:moni_app/custom widgets/segment_switch.dart';
 import 'package:moni_app/custom widgets/mode_switcher.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
@@ -72,8 +72,16 @@ class _EyesScreenState extends State<EyesScreen> with TickerProviderStateMixin {
               portrait: const Rect.fromLTWH(20, 226, 355, 56),
               landscape: const Rect.fromLTWH(35, 182, 355, 56),
               children: [
-                ColourSwitch(
-                    view: _view, onChanged: (v) => setState(() => _view = v)),
+                SegmentSwitch(
+                  left: 29,
+                  top: 232,
+                  width: 338,
+                  height: 44,
+                  labels: const ['Colour', 'Depth'],
+                  index: _view.index,
+                  onChanged: (i) =>
+                      setState(() => _view = CameraMode.values[i]),
+                ),
               ]),
           ScreenSection(
               portrait: const Rect.fromLTWH(14, 280, 365, 462),

@@ -6,6 +6,7 @@ import 'package:moni_app/core/models/title_part.dart';
 import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/core/models/pill_style.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
@@ -71,7 +72,7 @@ class DrawZoneScreen extends StatelessWidget {
                   top: 658,
                   child: PillButton(
                     label: 'Begin',
-                    red: true,
+                    style: PillStyle.red,
                     spread: true,
                     icon: Icons.play_arrow_outlined,
                     iconSize: 24,

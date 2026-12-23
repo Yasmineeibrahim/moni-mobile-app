@@ -11,6 +11,8 @@ class AppColors {
   static const redDark = Color(0xFFB30D17);
   static const alertRed = Color(0xFFF0282F);
   static const redTint = Color(0xFFFFF1F2);
+  static const tintFill = Color(0xFFFDE6E8);
+  static const tintLine = Color(0xFFF7B6BC);
   static const connectRed = Color(0xFFE3141B);
   static const idBubble = Color(0xFFFFEDEC);
   static const idBubbleBorder = Color(0xFFFD4B50);

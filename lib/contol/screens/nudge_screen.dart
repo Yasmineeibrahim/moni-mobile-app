@@ -9,6 +9,7 @@ import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/mode_switcher.dart';
 import 'package:moni_app/custom widgets/nudge_column.dart';
 import 'package:moni_app/custom widgets/nudge_dial.dart';
+import 'package:moni_app/core/models/pill_style.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
@@ -80,7 +81,7 @@ class NudgeScreen extends StatelessWidget {
                   top: 661,
                   child: PillButton(
                     label: 'Move',
-                    red: true,
+                    style: PillStyle.red,
                     icon: Icons.arrow_upward,
                     onTap: cubit.move,
                   ),

@@ -14,6 +14,7 @@ import 'package:moni_app/core/utils/inter_style.dart';
 import 'package:moni_app/core/utils/red_title.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/id_input.dart';
+import 'package:moni_app/core/models/pill_style.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
@@ -165,7 +166,7 @@ class _ConnectRobotScreenState extends State<ConnectRobotScreen> {
                       top: 736,
                       child: PillButton(
                         label: 'Connect',
-                        red: true,
+                        style: PillStyle.red,
                         trailing: Icons.arrow_forward,
                         enabled: state.isIdComplete,
                         onTap: _connect,

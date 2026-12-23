@@ -3,12 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/mapped_reveal.dart';
 import 'package:moni_app/core/animation/ripple_rings.dart';
+import 'package:moni_app/core/models/pill_style.dart';
 import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
+import 'package:moni_app/viewing/screens/scans_2d_screen.dart';
 
 class MappedScreen extends StatelessWidget {
   const MappedScreen({super.key});
@@ -95,8 +98,9 @@ class MappedScreen extends StatelessWidget {
                 child: PillButton(
                   label: 'Open scan',
                   icon: Icons.map_outlined,
-                  red: true,
-                  onTap: () => debugPrint('Open scan pressed'),
+                  style: PillStyle.red,
+                  onTap: () => Navigator.of(context)
+                      .push(fadeRoute(const Scans2dScreen())),
                 ),
               ),
             ],

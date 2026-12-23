@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/survey_wireframe.dart';
 import 'package:moni_app/core/services/navigation.dart';
+import 'package:moni_app/custom widgets/circle_button.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
 
 class SurveyCard extends StatelessWidget {
@@ -27,20 +27,8 @@ class SurveyCard extends StatelessWidget {
             top: 364,
             width: 52,
             height: 52,
-            child: Container(
-              decoration: const BoxDecoration(
-                color: AppColors.white,
-                shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                      color: Color(0x33000000),
-                      blurRadius: 12,
-                      offset: Offset(0, 4)),
-                ],
-              ),
-              child: const Icon(Icons.arrow_forward_rounded,
-                  size: 26, color: Color(0xFF111111)),
-            ),
+            child: const CircleButton(
+                icon: Icons.arrow_forward_rounded, size: 52, iconSize: 26),
           ),
           Positioned(
             left: 29,

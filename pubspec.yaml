@@ -41,6 +41,8 @@ flutter:
     - "lib/assets/images/Nearby/"
     - "lib/assets/images/Live Map/"
     - "lib/assets/images/Mapped/"
+    - "lib/assets/images/2D Scans Options/"
+    - "lib/assets/images/2D Scans/"
     - "lib/assets/images/Capture/"
     - "lib/assets/images/Draw Zone/"
     - "lib/assets/images/Scan/"
