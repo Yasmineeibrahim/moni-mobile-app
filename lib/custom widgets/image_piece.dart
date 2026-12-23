@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 
-import 'package:moni_app/core/models/shield_image.dart';
+import 'package:moni_app/core/models/piece_image.dart';
 import 'package:moni_app/custom widgets/anim_image.dart';
 
-class ShieldPiece extends StatelessWidget {
-  final ShieldImage layer;
+class ImagePiece extends StatelessWidget {
+  final PieceImage layer;
   final Offset center;
   final double scale;
   final double opacity;
   final double k;
   final String dir;
 
-  const ShieldPiece(
+  const ImagePiece(
     this.layer,
     this.center,
     this.scale,

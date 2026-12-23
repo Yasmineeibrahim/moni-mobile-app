@@ -13,6 +13,7 @@ class PillButton extends StatelessWidget {
   final double iconSize;
   final double gap;
   final double width;
+  final double height;
   final bool spread;
   final double fill;
   final VoidCallback? onTap;
@@ -28,6 +29,7 @@ class PillButton extends StatelessWidget {
     this.iconSize = 20,
     this.gap = 8,
     this.width = 338,
+    this.height = 56,
     this.spread = false,
     this.fill = 0,
     this.onTap,
@@ -58,14 +60,14 @@ class PillButton extends StatelessWidget {
       onTap: enabled ? onTap : null,
       child: Container(
         width: width,
-        height: 56,
+        height: height,
         clipBehavior: Clip.antiAlias,
         padding: spread ? const EdgeInsets.symmetric(horizontal: 22) : null,
         decoration: BoxDecoration(
           color: live ? null : (red ? AppColors.lightGrey : AppColors.white),
           gradient: live ? AppColors.primaryGradient : null,
           border: red ? null : Border.all(color: AppColors.line),
-          borderRadius: BorderRadius.circular(28),
+          borderRadius: BorderRadius.circular(height / 2),
           boxShadow: [
             if (live)
               const BoxShadow(

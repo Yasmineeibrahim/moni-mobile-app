@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import 'package:moni_app/core/models/shield_image.dart';
-import 'package:moni_app/custom widgets/shield_piece.dart';
+import 'package:moni_app/core/models/piece_image.dart';
+import 'package:moni_app/custom widgets/image_piece.dart';
 
 class ShieldReveal extends StatefulWidget {
   const ShieldReveal({
@@ -27,14 +27,13 @@ class _ShieldRevealState extends State<ShieldReveal>
   static const double _imageWidth = 1083;
   static const String _dir = 'lib/assets/images/Onboarding 4';
 
-  static const _glow =
-      ShieldImage('007_L_OB_Shield_glow.png', 0, 0, 1083, 1000);
-  static const _helmet = ShieldImage('008_L_OB_Helmet.png', 507, 306, 364, 253);
+  static const _glow = PieceImage('007_L_OB_Shield_glow.png', 0, 0, 1083, 1000);
+  static const _helmet = PieceImage('008_L_OB_Helmet.png', 507, 306, 364, 253);
   static const _brackets = [
-    ShieldImage('009_L_OB_Bracket_TL.png', 369, 170, 185, 190),
-    ShieldImage('010_L_OB_Bracket_TR.png', 831, 170, 189, 190),
-    ShieldImage('011_L_OB_Bracket_BR.png', 840, 562, 180, 182),
-    ShieldImage('012_L_OB_Bracket_BL.png', 369, 562, 180, 182),
+    PieceImage('009_L_OB_Bracket_TL.png', 369, 170, 185, 190),
+    PieceImage('010_L_OB_Bracket_TR.png', 831, 170, 189, 190),
+    PieceImage('011_L_OB_Bracket_BR.png', 840, 562, 180, 182),
+    PieceImage('012_L_OB_Bracket_BL.png', 369, 562, 180, 182),
   ];
 
   static const Offset _frameCenter = Offset(694.5, 459);
@@ -90,7 +89,7 @@ class _ShieldRevealState extends State<ShieldReveal>
                 clipBehavior: Clip.none,
                 children: [
                   if (s > 0.001)
-                    ShieldPiece(
+                    ImagePiece(
                         k: k,
                         dir: _dir,
                         _glow,
@@ -98,7 +97,7 @@ class _ShieldRevealState extends State<ShieldReveal>
                         shieldScale,
                         s),
                   if (h > 0.001)
-                    ShieldPiece(
+                    ImagePiece(
                       k: k,
                       dir: _dir,
                       _helmet,
@@ -108,7 +107,7 @@ class _ShieldRevealState extends State<ShieldReveal>
                     ),
                   if (b > 0.001)
                     for (final l in _brackets)
-                      ShieldPiece(
+                      ImagePiece(
                         k: k,
                         dir: _dir,
                         l,

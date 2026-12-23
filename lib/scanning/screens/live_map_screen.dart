@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:moni_app/app_colors.dart';
 import 'package:moni_app/core/animation/robot_pulse.dart';
 import 'package:moni_app/core/models/title_part.dart';
+import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/custom widgets/bottom_nav_bar.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
 import 'package:moni_app/custom widgets/pill_button.dart';
@@ -13,6 +14,7 @@ import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/stat_column.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
 import 'package:moni_app/scanning/cubits/scanning_cubit.dart';
+import 'package:moni_app/scanning/screens/mapped_screen.dart';
 
 class LiveMapScreen extends StatelessWidget {
   const LiveMapScreen({super.key});
@@ -109,7 +111,11 @@ class LiveMapScreen extends StatelessWidget {
                     icon: Icons.check,
                     red: true,
                     width: 163,
-                    onTap: cubit.wrapUp,
+                    onTap: () {
+                      cubit.wrapUp();
+                      Navigator.of(context)
+                          .pushReplacement(fadeRoute(const MappedScreen()));
+                    },
                   ),
                 ),
               ]),

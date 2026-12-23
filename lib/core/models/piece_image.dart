@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class ShieldImage {
-  const ShieldImage(this.file, this.x, this.y, this.w, this.h);
+class PieceImage {
+  const PieceImage(this.file, this.x, this.y, this.w, this.h);
 
   final String file;
   final double x, y, w, h;
