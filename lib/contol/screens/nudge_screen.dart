@@ -14,6 +14,7 @@ import 'package:moni_app/custom widgets/pill_button.dart';
 import 'package:moni_app/custom widgets/screen_frame.dart';
 import 'package:moni_app/custom widgets/screen_section.dart';
 import 'package:moni_app/custom widgets/title_header.dart';
+import 'package:moni_app/custom widgets/value_sheet.dart';
 
 class NudgeScreen extends StatelessWidget {
   const NudgeScreen({super.key});
@@ -58,23 +59,26 @@ class NudgeScreen extends StatelessWidget {
                 NudgeColumn(
                   left: 29,
                   label: 'Distance',
-                  value: '${s.distance.toStringAsFixed(2)} m',
+                  value: s.distanceText,
                   fraction: s.distanceFraction,
                   onChanged: cubit.setDistanceFraction,
+                  onEdit: () => ValueSheet.open(context),
                 ),
                 NudgeColumn(
                   left: 146,
                   label: 'Angle',
-                  value: '${s.angle.round()}°',
+                  value: s.angleText,
                   fraction: s.angleFraction,
                   onChanged: cubit.setAngleFraction,
+                  onEdit: () => ValueSheet.open(context, focus: 1),
                 ),
                 NudgeColumn(
                   left: 263,
                   label: 'Speed',
-                  value: '${s.speed.toStringAsFixed(1)} m/s',
+                  value: s.speedText,
                   fraction: s.speedFraction,
                   onChanged: cubit.setSpeedFraction,
+                  onEdit: () => ValueSheet.open(context, focus: 2),
                 ),
                 Positioned(
                   left: 29,
