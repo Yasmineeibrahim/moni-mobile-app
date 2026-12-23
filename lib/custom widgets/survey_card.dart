@@ -4,6 +4,7 @@ import 'package:moni_app/core/animation/survey_wireframe.dart';
 import 'package:moni_app/core/services/navigation.dart';
 import 'package:moni_app/custom widgets/circle_button.dart';
 import 'package:moni_app/custom widgets/figma_image.dart';
+import 'package:moni_app/scanning/screens/capture_screen.dart';
 
 class SurveyCard extends StatelessWidget {
   const SurveyCard({super.key});
@@ -37,7 +38,8 @@ class SurveyCard extends StatelessWidget {
             height: 216,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
-              onTap: () => goTab(context, 2),
+              onTap: () =>
+                  Navigator.of(context).push(fadeRoute(const CaptureScreen())),
             ),
           ),
         ],
