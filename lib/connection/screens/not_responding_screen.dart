@@ -20,8 +20,14 @@ class NotRespondingScreen extends StatefulWidget {
 }
 
 class _NotRespondingScreenState extends State<NotRespondingScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _spin;
+  // Breathing glow around the red line: dim -> bright -> dim, forever.
+  late final AnimationController _glow = AnimationController(
+      vsync: this, duration: const Duration(milliseconds: 1600))
+    ..repeat(reverse: true);
+  late final Animation<double> _glowOpacity = Tween(begin: 0.35, end: 1.0)
+      .animate(CurvedAnimation(parent: _glow, curve: Curves.easeInOut));
   Timer? _timer;
 
   @override
@@ -43,6 +49,7 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
   void dispose() {
     _timer?.cancel();
     _spin.dispose();
+    _glow.dispose();
     super.dispose();
   }
 
@@ -150,8 +157,20 @@ class _NotRespondingScreenState extends State<NotRespondingScreen>
                     ]),
                   ),
                 ),
-                // Outline + ground line, all one red so they merge.
-                art('Not Responding/002b_L_Red_Glow.png', 0, 0, 393, 852),
+                // Previous glow (outline and ground line not joined):
+                // art('Not Responding/002b_L_Red_Glow.png', 0, 0, 393, 852),
+                // One continuous line: robot outline, down both sides, into
+                // the ground line. Its glow breathes in and out non-stop.
+                Positioned.fill(
+                  child: FadeTransition(
+                    opacity: _glowOpacity,
+                    child: Stack(children: [
+                      art('Not Responding/002d_L_Red_Line_Glow.png',
+                          0, 0, 393, 852),
+                    ]),
+                  ),
+                ),
+                art('Not Responding/002c_L_Red_Line.png', 0, 0, 393, 852),
               ]),
           CanvasZone(
               portrait: Rect.fromLTWH(0, 480, 393, 125),
