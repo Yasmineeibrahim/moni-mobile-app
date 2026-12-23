@@ -4,6 +4,7 @@ import 'package:moni_app/contol/screens/drive_screen.dart';
 import 'package:moni_app/home/screens/home_screen.dart';
 import 'package:moni_app/home/screens/on_hold_screen.dart';
 import 'package:moni_app/settings/screens/reports_screen.dart';
+import 'package:moni_app/settings/screens/settings_screen.dart';
 import 'package:moni_app/viewing/screens/scans_2d_screen.dart';
 
 Route<T> fadeRoute<T>(Widget page) {
@@ -54,6 +55,8 @@ void goTab(BuildContext context, int i) {
       replaceAll(context, const Scans2dScreen());
     case 3:
       replaceAll(context, const ReportsScreen());
+    case 4:
+      replaceAll(context, const SettingsScreen());
     default:
       debugPrint('Tab $i pressed (screen not built yet)');
   }

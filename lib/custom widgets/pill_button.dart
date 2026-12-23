@@ -11,6 +11,7 @@ class PillButton extends StatelessWidget {
   final IconData? icon;
   final IconData? trailing;
   final Color? iconColor;
+  final Color? trailingColor;
   final double iconSize;
   final double gap;
   final double? width;
@@ -30,6 +31,7 @@ class PillButton extends StatelessWidget {
     this.icon,
     this.trailing,
     this.iconColor,
+    this.trailingColor,
     this.iconSize = 20,
     this.gap = 8,
     this.width = 338,
@@ -68,7 +70,8 @@ class PillButton extends StatelessWidget {
           SizedBox(width: gap),
           Icon(trailing,
               size: iconSize,
-              color: style == PillStyle.white ? AppColors.step : fg),
+              color: trailingColor ??
+                  (style == PillStyle.white ? AppColors.step : fg)),
         ],
       ],
     );
